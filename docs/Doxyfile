@@ -1,0 +1,60 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# The documentation of the library's headers, built from the repository root: `doxygen docs/Doxyfile`. It reads the
+# headers under `hylix/`, writes HTML under `build/docs`, and fails on any warning: an item without a doc, a
+# parameter that is not described, a command it does not know.
+
+PROJECT_NAME           = hylix
+PROJECT_BRIEF          = "A typed C++23 wrapper around the HiGHS solver"
+OUTPUT_DIRECTORY       = build/docs
+INPUT                  = hylix
+FILE_PATTERNS          = *.h
+RECURSIVE              = YES
+# What a user is lent, and what it is built from. The compiled half's own headers and the test library are no
+# part of the interface and of no installed tree, so the reference leaves them out.
+EXCLUDE                = hylix/backend hylix/testing
+STRIP_FROM_PATH        = .
+STRIP_FROM_INC_PATH    = .
+
+# A doc is written in Markdown, its first sentence the brief.
+MARKDOWN_SUPPORT       = YES
+JAVADOC_AUTOBRIEF      = YES
+
+# Only what is documented is shown, and what is not documented is a warning.
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
+QUIET                  = YES
+
+# The standard's own templates are known, so that a specialisation of one written by its qualified name, as
+# `struct std::formatter<hylix::VariableId>`, is the standard's class and not a class of an unknown scope.
+BUILTIN_STL_SUPPORT    = YES
+
+# Macros are documented where they are defined; the guards of the headers are not items.
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+EXPAND_AS_DEFINED      = HYLIX_DEFINE_INDEX_SPACE
+# A header that uses a macro of another header finds it: includes are followed from the repository root, as the
+# compiler follows them.
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = .
+# The attribute macros that stand inside a declaration are nothing to the documentation: without this a parameter
+# written `const LinExpr& expression HYLIX_LIFETIME_BOUND` is read as one named `HYLIX_LIFETIME_BOUND`.
+PREDEFINED             = HYLIX_LIFETIME_BOUND= \
+                         HYLIX_API= \
+                         HYLIX_NO_UNIQUE_ADDRESS= \
+                         HYLIX_ALWAYS_INLINE= \
+                         HYLIX_NOINLINE= \
+                         HYLIX_COLD= \
+                         HYLIX_RESTRICT=
+EXCLUDE_SYMBOLS        = HYLIX_*_H_*
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO

@@ -1,0 +1,30 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# The Python tooling of hylix, run through uv: the checks of the C++ sources that no compiler and no formatter
+# holds (`tools/check_sources.py`), the maker of a header's guard (`tools/new_header_guard.py`), and their tests.
+# It is no package anyone installs: nothing here is built or published.
+
+[project]
+name = "hylix-tools"
+version = "0.1.0"
+description = "The source checks of hylix"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    # The tests of the tools.
+    "pytest>=8.4",
+    # The formatter and linter of the tools' own sources.
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tools"]
+
+[tool.ruff]
+line-length = 120

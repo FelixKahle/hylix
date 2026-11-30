@@ -1,0 +1,7 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# The benchmarks are programs, built without exceptions as the library is, so a failed allocation ends the program;
+# the check that asks `main` to catch it would have each carry a line that does nothing.
+InheritParentConfig: true
+Checks: '-bugprone-exception-escape'

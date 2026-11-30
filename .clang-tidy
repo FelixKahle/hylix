@@ -1,0 +1,75 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# The checks every source of the library passes, each finding an error. The names: types, concepts and template
+# parameters in CamelCase; functions, variables and parameters in lower_case, so that what is a type and what is
+# called never share a name; members of a class with a trailing underscore; constants and enumerators as
+# kCamelCase; macros HYLIX_UPPER_CASE.
+#
+# Left out, each for its reason: `bugprone-easily-swappable-parameters`, which names every function of two numbers;
+# `bugprone-signed-bitwise`, whose reason, the implementation-defined bitwise operations and shifts of a signed
+# integer, ended with C++20, which fixes two's complement and defines the shifts, and whose operations the concept of
+# a number asks of signed types; `google-readability-braces-around-statements`, which `.clang-format` holds by
+# inserting them; `performance-enum-size`, which asks for narrow enums the style rules ask a measured reason for;
+# `bugprone-chained-comparison`, which refuses `0 <= x + y <= 10`: on this library's expressions that is no mistake
+# but the way a range is written, and it parses as the constraint it reads as.
+Checks: >
+  -*,
+  bugprone-*,
+  google-*,
+  misc-const-correctness,
+  misc-include-cleaner,
+  misc-unused-using-decls,
+  modernize-use-nullptr,
+  modernize-use-override,
+  performance-*,
+  readability-avoid-const-params-in-decls,
+  readability-identifier-naming,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-signed-bitwise,
+  -bugprone-chained-comparison,
+  -google-readability-braces-around-statements,
+  -performance-enum-size
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/hylix/[^/]+\.h$|.*/hylix/(foundation|expression|constraint|collection|matrix|solve|model|backend|testing)/.*\.h$'
+CheckOptions:
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.TypeAliasCase: CamelCase
+  # The names the standard requires of an allocator, an iterator or a container keep the standard's spelling.
+  readability-identifier-naming.TypeAliasIgnoredRegexp: '^(value_type|difference_type|size_type|pointer|const_pointer|reference|const_reference|iterator|const_iterator|iterator_concept|iterator_category|element_type|allocator_type|propagate_on_container_copy_assignment|propagate_on_container_move_assignment|propagate_on_container_swap|is_always_equal|rebind)$'
+  readability-identifier-naming.ConceptCase: CamelCase
+  readability-identifier-naming.TemplateParameterCase: CamelCase
+  readability-identifier-naming.ValueTemplateParameterCase: CamelCase
+  readability-identifier-naming.ValueTemplateParameterPrefix: k
+  readability-identifier-naming.FunctionCase: lower_case
+  # The hooks Abseil finds by their names.
+  readability-identifier-naming.FunctionIgnoredRegexp: '^(AbslStringify|AbslHashValue|AbslFormatFlush)$'
+  # The methods a dependency calls by a name of its own: the `Append` of a sink Abseil writes into, and GoogleTest's
+  # fixture and name-generator methods.
+  readability-identifier-naming.MethodCase: lower_case
+  readability-identifier-naming.MethodIgnoredRegexp: '^(Append|SetUp|TearDown|SetUpTestSuite|TearDownTestSuite|GetName)$'
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.ClassMemberCase: lower_case
+  readability-identifier-naming.ClassMemberSuffix: _
+  readability-identifier-naming.PrivateMemberCase: lower_case
+  readability-identifier-naming.PrivateMemberSuffix: _
+  readability-identifier-naming.ProtectedMemberCase: lower_case
+  readability-identifier-naming.ProtectedMemberSuffix: _
+  readability-identifier-naming.PublicMemberCase: lower_case
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.EnumConstantPrefix: k
+  readability-identifier-naming.ConstexprVariableCase: CamelCase
+  readability-identifier-naming.ConstexprVariablePrefix: k
+  # A specialisation of the standard's variable template carries the standard's name.
+  readability-identifier-naming.ConstexprVariableIgnoredRegexp: '^enable_borrowed_range$'
+  readability-identifier-naming.GlobalConstantCase: CamelCase
+  readability-identifier-naming.GlobalConstantPrefix: k
+  readability-identifier-naming.StaticConstantCase: CamelCase
+  readability-identifier-naming.StaticConstantPrefix: k
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  readability-identifier-naming.MacroDefinitionPrefix: HYLIX_
+  misc-include-cleaner.IgnoreHeaders: 'gmock/.*;gtest/.*'

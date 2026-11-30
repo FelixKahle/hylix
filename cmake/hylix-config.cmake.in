@@ -1,0 +1,16 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# The package file of an installed hylix: `find_package(hylix CONFIG)` defines `hylix::hylix`. The library's headers
+# use Abseil, built with the standard the finding project builds with; a static hylix also links HiGHS, of which the
+# finding project sees no header.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(absl CONFIG)
+find_dependency(highs CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/hylix-targets.cmake")
+
+check_required_components(hylix)

@@ -1,0 +1,281 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 30,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "FETCHCONTENT_BASE_DIR": "${sourceDir}/build/dependencies/${presetName}"
+      }
+    },
+    {
+      "name": "clang",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "$env{HYLIX_CLANG}",
+        "CMAKE_C_COMPILER": "$env{HYLIX_CLANG_C}"
+      },
+      "environment": {
+        "HYLIX_CLANG": "clang++",
+        "HYLIX_CLANG_C": "clang"
+      }
+    },
+    {
+      "name": "gcc",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "$env{HYLIX_GCC}",
+        "CMAKE_C_COMPILER": "$env{HYLIX_GCC_C}"
+      },
+      "environment": {
+        "HYLIX_GCC": "g++-16",
+        "HYLIX_GCC_C": "gcc-16"
+      }
+    },
+    {
+      "name": "debug",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "HYLIX_SANITIZE": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "HYLIX_SANITIZE": "OFF"
+      }
+    },
+    {
+      "name": "clang-debug",
+      "displayName": "Clang, assertions and sanitizers",
+      "inherits": [
+        "base",
+        "clang",
+        "debug"
+      ]
+    },
+    {
+      "name": "clang-release",
+      "displayName": "Clang, as a release build runs",
+      "inherits": [
+        "base",
+        "clang",
+        "release"
+      ]
+    },
+    {
+      "name": "gcc-debug",
+      "displayName": "GCC, assertions and sanitizers",
+      "inherits": [
+        "base",
+        "gcc",
+        "debug"
+      ]
+    },
+    {
+      "name": "gcc-release",
+      "displayName": "GCC, as a release build runs",
+      "inherits": [
+        "base",
+        "gcc",
+        "release"
+      ]
+    },
+    {
+      "name": "lint",
+      "displayName": "Clang with clang-tidy on every source, and the checks of the sources as its tests",
+      "inherits": [
+        "base",
+        "clang"
+      ],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "HYLIX_SANITIZE": "OFF",
+        "HYLIX_LINT": "ON",
+        "HYLIX_BUILD_CHECKS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang-debug",
+      "configurePreset": "clang-debug",
+      "targets": [
+        "all",
+        "all_verify_interface_header_sets"
+      ]
+    },
+    {
+      "name": "clang-release",
+      "configurePreset": "clang-release",
+      "targets": [
+        "all",
+        "all_verify_interface_header_sets"
+      ]
+    },
+    {
+      "name": "gcc-debug",
+      "configurePreset": "gcc-debug",
+      "targets": [
+        "all",
+        "all_verify_interface_header_sets"
+      ]
+    },
+    {
+      "name": "gcc-release",
+      "configurePreset": "gcc-release",
+      "targets": [
+        "all",
+        "all_verify_interface_header_sets"
+      ]
+    },
+    {
+      "name": "lint",
+      "configurePreset": "lint"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "clang-debug",
+      "configurePreset": "clang-debug",
+      "inherits": "base"
+    },
+    {
+      "name": "clang-release",
+      "configurePreset": "clang-release",
+      "inherits": "base"
+    },
+    {
+      "name": "gcc-debug",
+      "configurePreset": "gcc-debug",
+      "inherits": "base"
+    },
+    {
+      "name": "gcc-release",
+      "configurePreset": "gcc-release",
+      "inherits": "base"
+    },
+    {
+      "name": "lint",
+      "configurePreset": "lint",
+      "inherits": "base",
+      "filter": {
+        "include": {
+          "label": "hylix_check"
+        }
+      }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "clang-debug",
+      "displayName": "Clang, assertions and sanitizers",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "clang-debug"
+        },
+        {
+          "type": "build",
+          "name": "clang-debug"
+        },
+        {
+          "type": "test",
+          "name": "clang-debug"
+        }
+      ]
+    },
+    {
+      "name": "clang-release",
+      "displayName": "Clang, as a release build runs",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "clang-release"
+        },
+        {
+          "type": "build",
+          "name": "clang-release"
+        },
+        {
+          "type": "test",
+          "name": "clang-release"
+        }
+      ]
+    },
+    {
+      "name": "gcc-debug",
+      "displayName": "GCC, assertions and sanitizers",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "gcc-debug"
+        },
+        {
+          "type": "build",
+          "name": "gcc-debug"
+        },
+        {
+          "type": "test",
+          "name": "gcc-debug"
+        }
+      ]
+    },
+    {
+      "name": "gcc-release",
+      "displayName": "GCC, as a release build runs",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "gcc-release"
+        },
+        {
+          "type": "build",
+          "name": "gcc-release"
+        },
+        {
+          "type": "test",
+          "name": "gcc-release"
+        }
+      ]
+    },
+    {
+      "name": "lint",
+      "displayName": "Clang with clang-tidy on every source, and the checks of the sources as its tests",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "lint"
+        },
+        {
+          "type": "build",
+          "name": "lint"
+        },
+        {
+          "type": "test",
+          "name": "lint"
+        }
+      ]
+    }
+  ]
+}

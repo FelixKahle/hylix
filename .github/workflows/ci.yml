@@ -1,0 +1,141 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Configures, builds and tests hylix through the presets of `CMakePresets.json` on Linux, macOS and Windows, and runs
+# the preset `lint`. Where a runner names a compiler otherwise than the presets do, the configure step names it.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unix:
+    name: ${{ matrix.system }} · ${{ matrix.preset }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 26.04 has GCC 16 in its archive and Clang 22 on the image; Clang builds against GCC 16's library.
+          - { system: Linux, os: ubuntu-26.04, preset: gcc-debug, compilers: "" }
+          - { system: Linux, os: ubuntu-26.04, preset: gcc-release, compilers: "" }
+          - { system: Linux, os: ubuntu-26.04, preset: clang-debug,
+              compilers: "-DCMAKE_CXX_COMPILER=clang++-22 -DCMAKE_C_COMPILER=clang-22" }
+          - { system: Linux, os: ubuntu-26.04, preset: clang-release,
+              compilers: "-DCMAKE_CXX_COMPILER=clang++-22 -DCMAKE_C_COMPILER=clang-22" }
+          # Apple Clang of the image's Xcode, and Homebrew's GCC 16.
+          - { system: macOS, os: macos-26, preset: clang-debug, compilers: "" }
+          - { system: macOS, os: macos-26, preset: clang-release, compilers: "" }
+          - { system: macOS, os: macos-26, preset: gcc-debug, compilers: "" }
+          - { system: macOS, os: macos-26, preset: gcc-release, compilers: "" }
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install GCC 16
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-16
+
+      - name: Install GCC 16
+        if: runner.os == 'macOS' && startsWith(matrix.preset, 'gcc')
+        run: brew install gcc
+
+      - name: Show the tools
+        run: |
+          cmake --version
+          ninja --version
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} ${{ matrix.compilers }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} -- -k 0
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
+  windows:
+    name: Windows · ${{ matrix.preset }}
+    runs-on: windows-2025
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # clang-cl, for Microsoft's ABI and against Microsoft's standard library, in the environment of Visual
+        # Studio's tools. The sanitizers are left out: AddressSanitizer does not take the debug runtime there, so the
+        # debug build keeps its assertions alone. Its iterator debugging is off, for every file of the build: it gives
+        # each container a block of its own on the heap, which the tests that count allocations would count.
+        include:
+          - { preset: clang-debug, options: -DHYLIX_SANITIZE=OFF, cxxflags: -D_ITERATOR_DEBUG_LEVEL=0 }
+          - { preset: clang-release, options: "", cxxflags: "" }
+    env:
+      CXXFLAGS: ${{ matrix.cxxflags }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      # Visual Studio's own clang-cl, the one its standard library is written for: the LLVM the image puts first on
+      # the path is older than that library accepts.
+      - name: Find clang-cl
+        run: |
+          $clang = Join-Path $env:VCINSTALLDIR 'Tools\Llvm\x64\bin\clang-cl.exe'
+          "HYLIX_CLANG_CL=$($clang -replace '\\', '/')" >> $env:GITHUB_ENV
+
+      - name: Show the tools
+        run: |
+          & $env:HYLIX_CLANG_CL --version
+          cmake --version
+          ninja --version
+
+      - name: Configure
+        run: >-
+          cmake --preset ${{ matrix.preset }}
+          "-DCMAKE_CXX_COMPILER=$env:HYLIX_CLANG_CL" "-DCMAKE_C_COMPILER=$env:HYLIX_CLANG_CL" ${{ matrix.options }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} -- -k 0
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
+  lint:
+    name: Lint
+    runs-on: macos-26
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # clang-tidy from Homebrew's LLVM, where `cmake/HylixLint.cmake` looks for it; clang-format, uv and Doxygen for
+      # the checks of `cmake/HylixChecks.cmake`.
+      - name: Install the tools
+        run: brew install llvm clang-format uv doxygen
+
+      - name: Show the tools
+        run: |
+          "$(brew --prefix llvm)/bin/clang-tidy" --version
+          clang-format --version
+          doxygen --version
+          uv --version
+
+      - name: Configure, build and check
+        run: cmake --workflow --preset lint

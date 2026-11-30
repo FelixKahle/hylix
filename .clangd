@@ -1,0 +1,8 @@
+# Copyright 2026 Felix Kahle
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Where clangd, the language server of an editor, finds the compile commands: the build tree of the preset
+# `clang-debug`, which `cmake --preset clang-debug` writes. Without it clangd guesses the flags and finds none of
+# Abseil, HiGHS and GoogleTest, which the build fetches into its own tree.
+CompileFlags:
+  CompilationDatabase: build/clang-debug
