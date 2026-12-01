@@ -10,8 +10,8 @@
 /// lends one vector by its position, each start it reads behind its check. The row-wise and the column-wise view of
 /// the model's matrix are each built on one, so that what they share is written once.
 ///
-/// The file uses `vector_entries.h` and `positions.h` of the library, `ids.h`, and Abseil's checks. The views of the
-/// model's matrix use it.
+/// The file uses `vector_entries.h` and `positions.h` of the library, `typed_index.h`, and Abseil's checks. The views
+/// of the model's matrix use it.
 
 #ifndef HYLIX_MATRIX_MATRIX_ARRAYS_H_694C17BA_2554_4345_B01F_0D056D2B4DF3
 #define HYLIX_MATRIX_MATRIX_ARRAYS_H_694C17BA_2554_4345_B01F_0D056D2B4DF3
@@ -38,7 +38,7 @@ namespace hylix
     ///     the last the count of entries, and the indices and the values hold one per entry. The arrays must stay
     ///     alive and unchanged while the view is read.
     template<typename V, typename P>
-        requires(Id<V> && Id<P>)
+        requires(Index<V> && Index<P>)
     class MatrixArrays
     {
     public:

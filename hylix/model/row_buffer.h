@@ -11,7 +11,7 @@
 /// checked, and holds no `Term`. It is cleared and refilled per row and keeps its capacity, so that once it has grown
 /// a row costs no allocation.
 ///
-/// The file uses `ids.h` and `term_sink.h` of the library and `attributes.h`. The model holds one.
+/// The file uses `typed_index.h` and `term_sink.h` of the library and `attributes.h`. The model holds one.
 
 #ifndef HYLIX_MODEL_ROW_BUFFER_H_1634F444_75FE_4111_A53F_8E1F58B8272D
 #define HYLIX_MODEL_ROW_BUFFER_H_1634F444_75FE_4111_A53F_8E1F58B8272D

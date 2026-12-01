@@ -12,8 +12,8 @@
 /// sign and its variable, each after the first joined by its sign; the constant stands last where it is not zero, and
 /// alone where there is no term.
 ///
-/// The file uses `linear_expression.h`, `ids.h`, `printing.h` and `attributes.h` of the library, and Abseil's printing.
-/// `LinExpr`, `LinearConstraint` and the model's `describe` use it.
+/// The file uses `linear_expression.h`, `typed_index.h`, `printing.h` and `attributes.h` of the library, and Abseil's
+/// printing. `LinExpr`, `LinearConstraint` and the model's `describe` use it.
 
 #ifndef HYLIX_EXPRESSION_EXPRESSION_TEXT_H_1A301298_A5AB_42FC_8606_5B5045C0F385
 #define HYLIX_EXPRESSION_EXPRESSION_TEXT_H_1A301298_A5AB_42FC_8606_5B5045C0F385

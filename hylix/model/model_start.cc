@@ -48,7 +48,8 @@ namespace hylix
             requires(IndexSpace<Space>)
         constexpr BasisPart part_of()
         {
-            return std::same_as<TypedId<Space>, VariableId> ? BasisPart::kVariables : BasisPart::kConstraints;
+            return std::same_as<TypedIndex<Space, std::size_t, SentinelAtMax>, VariableId> ? BasisPart::kVariables
+                                                                                           : BasisPart::kConstraints;
         }
 
         // Why the ids `held` of a basis are not the ids `live` of the model, as the text of a refusal: the counts of
@@ -56,8 +57,9 @@ namespace hylix
         // keeps the order of the rest. Cold: it builds the text of a refusal.
         template<typename Space>
             requires(IndexSpace<Space>)
-        HYLIX_COLD HYLIX_NOINLINE std::string mismatch_of(const std::span<const TypedId<Space>> held,
-                                                          const std::span<const TypedId<Space>> live)
+        HYLIX_COLD HYLIX_NOINLINE std::string
+        mismatch_of(const std::span<const TypedIndex<Space, std::size_t, SentinelAtMax>> held,
+                    const std::span<const TypedIndex<Space, std::size_t, SentinelAtMax>> live)
         {
             const auto [held_end, live_end] = std::ranges::mismatch(held, live);
             // The first id that differs is the model's where the basis has none there or a later one, which it then
@@ -79,8 +81,8 @@ namespace hylix
         // `O(ids)`.
         template<typename Space>
             requires(IndexSpace<Space>)
-        std::optional<BasisBreach> breach_of(const std::span<const TypedId<Space>> held,
-                                             const std::span<const TypedId<Space>> live)
+        std::optional<BasisBreach> breach_of(const std::span<const TypedIndex<Space, std::size_t, SentinelAtMax>> held,
+                                             const std::span<const TypedIndex<Space, std::size_t, SentinelAtMax>> live)
         {
             if (std::ranges::equal(held, live))
             {
@@ -106,7 +108,7 @@ namespace hylix
 
         // HiGHS's statuses `statuses` as the library's, one per live element of `table`.
         template<typename I, typename P>
-            requires(Id<I> && Id<P>)
+            requires(Index<I> && Index<P>)
         std::vector<BasisStatus> statuses_of(const PositionTable<I, P>& table,
                                              const std::vector<HighsBasisStatus>& statuses)
         {

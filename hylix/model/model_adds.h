@@ -314,7 +314,7 @@ namespace hylix
     }
 
     template<typename I, std::size_t kRank>
-        requires(Id<I> && kRank >= 1)
+        requires(Index<I> && kRank >= 1)
     void Model::name_grid(const IdBlock<I> block, const Extents<kRank>& extents,
                           const std::optional<std::string_view> base)
     {

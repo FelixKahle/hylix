@@ -5,7 +5,7 @@
 /// The handle of an element of a model, exactly: the concept `ElementHandle`, what a value a model gives per element
 /// is of.
 ///
-/// The file uses `variable.h` and `ids.h` of the library. `ray.h`, `ranging.h` and `iis.h` use it.
+/// The file uses `variable.h` and `typed_index.h` of the library. `ray.h`, `ranging.h` and `iis.h` use it.
 
 #ifndef HYLIX_SOLVE_ELEMENT_HANDLE_H_EA58ED0F_31D8_4411_A48B_6AAEFEDAACCF
 #define HYLIX_SOLVE_ELEMENT_HANDLE_H_EA58ED0F_31D8_4411_A48B_6AAEFEDAACCF

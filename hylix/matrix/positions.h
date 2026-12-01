@@ -9,13 +9,13 @@
 /// A `ConstraintId` and a `VariableId` name an element of a model for good. HiGHS knows the element only by where it
 /// stands among the rows or the columns it holds, and that place moves when an element before it is removed. A
 /// position is therefore a type of its own, so that a place is never taken for an id nor an id for a place. Each is
-/// a `TypedId` over its own tag, so a position prints, `row 3`, `column 7`, hashes and orders as an id does.
+/// a `TypedIndex` over its own tag, so a position prints, `row 3`, `column 7`, hashes and orders as an id does.
 ///
 /// HiGHS indexes its arrays by 32-bit numbers. A `PositionColumn` lends such an array as a range of positions without
 /// copying it and without taking it for an array of positions: each element is made a position as it is read, which
 /// costs nothing.
 ///
-/// The file uses `ids.h` of the library, `position_iterator.h` of the collections, and Abseil's
+/// The file uses `typed_index.h` of the library, `position_iterator.h` of the collections, and Abseil's
 /// checks. The model's table from id to position and the views of the matrix use it.
 
 #ifndef HYLIX_MATRIX_POSITIONS_H_3DB63CDC_4FBC_4B8C_9A29_CE7EA84A3446
@@ -35,10 +35,8 @@
 
 namespace hylix
 {
-    HYLIX_DEFINE_INDEX_SPACE(RowSpace, Row, "row");
-    HYLIX_DEFINE_INDEX_SPACE(ColumnSpace, Column, "column");
-
-    static_assert(Id<Row> && Id<Column>);
+    HYLIX_DEFINE_INDEX_SPACE(RowSpace, Row, "row", std::size_t, SentinelAtMax);
+    HYLIX_DEFINE_INDEX_SPACE(ColumnSpace, Column, "column", std::size_t, SentinelAtMax);
 
     /// The reader of a walk of an array of HiGHS's indices: the position each index is. Copyable, two words.
     ///
@@ -46,7 +44,7 @@ namespace hylix
     /// @invariant It views an array of indices it does not own, each of which is not negative; the array must stay
     ///     alive and unchanged while it is read.
     template<typename P>
-        requires(Id<P>)
+        requires(Index<P>)
     class PositionColumnReader
     {
     public:
@@ -87,7 +85,7 @@ namespace hylix
     ///
     /// @tparam P The type of the positions.
     template<typename P>
-        requires(Id<P>)
+        requires(Index<P>)
     using PositionColumnIterator = PositionIterator<PositionColumnReader<P>>;
 
     /// One of HiGHS's arrays of 32-bit indices, as a range of positions: the columns of the entries of a row-wise
@@ -104,7 +102,7 @@ namespace hylix
     ///     other orientation: by `rowwise()` or `columnwise()`, and for a row-wise array by every call that turns
     ///     HiGHS's matrix column-wise (`set_start`, `set_basis`, `primal_ray`, `ranging`, `compute_iis`, `assess`).
     template<typename P>
-        requires(Id<P>)
+        requires(Index<P>)
     class PositionColumn : public std::ranges::view_interface<PositionColumn<P>>
     {
     public:
@@ -176,7 +174,7 @@ namespace std::ranges // NOLINT(bugprone-std-namespace-modification)
 {
     /// A view of an array of indices is a borrowed range: its iterators hold the array they read, not the view.
     template<typename P>
-        requires(hylix::Id<P>)
+        requires(hylix::Index<P>)
     inline constexpr bool enable_borrowed_range<hylix::PositionColumn<P>> = true;
 } // namespace std::ranges
 

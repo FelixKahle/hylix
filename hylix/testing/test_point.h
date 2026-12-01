@@ -40,11 +40,11 @@ namespace hylix::testing
         /// @pre The point has a value for the id of `variable`.
         [[nodiscard]] double operator[](const Variable variable) const
         {
-            const std::size_t index = variable.id().value();
-            DCHECK(index < values_.size()) << "called `TestPoint::operator[]` with " << variable << ", past a point of "
-                                           << values_.size() << " values";
+            DCHECK(!is_none(variable.id()) && variable.id().value() < values_.size())
+                << "called `TestPoint::operator[]` with " << variable << ", past a point of " << values_.size()
+                << " values";
 
-            return values_[index];
+            return values_[variable.id().value()];
         }
 
     private:

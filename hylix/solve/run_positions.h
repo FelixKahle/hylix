@@ -10,8 +10,8 @@
 /// the variable, and the value at the column. The lookup itself is `IdPositions`, one for the variables and one for
 /// the constraints.
 ///
-/// The file uses `id_positions.h`, `positions.h`, `ids.h` and `attributes.h` of the library, and Abseil's checks.
-/// The solutions use it.
+/// The file uses `id_positions.h`, `positions.h`, `typed_index.h` and `attributes.h` of the library, and Abseil's
+/// checks. The solutions use it.
 
 #ifndef HYLIX_SOLVE_RUN_POSITIONS_H_90E31780_38AF_4591_8403_967A53C8FA60
 #define HYLIX_SOLVE_RUN_POSITIONS_H_90E31780_38AF_4591_8403_967A53C8FA60

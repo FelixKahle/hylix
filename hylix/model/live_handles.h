@@ -9,8 +9,8 @@
 /// that column, making the handle of each id as it is read, so it is a random-access, sized and borrowed view of a
 /// span, as `model.variables()` and `model.constraints()` lend it. The variable at position `c` is element `c`.
 ///
-/// The file uses `position_iterator.h` and `handle.h` of the collections, `variable.h`, `ids.h`, `attributes.h`,
-/// and Abseil's checks. The model uses it.
+/// The file uses `position_iterator.h` and `handle.h` of the collections, `variable.h`, `typed_index.h`,
+/// `attributes.h`, and Abseil's checks. The model uses it.
 
 #ifndef HYLIX_MODEL_LIVE_HANDLES_H_555D836B_377C_41BC_BC58_51756E494766
 #define HYLIX_MODEL_LIVE_HANDLES_H_555D836B_377C_41BC_BC58_51756E494766

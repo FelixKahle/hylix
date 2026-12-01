@@ -10,7 +10,7 @@
 /// the caller's range of variables or constraints, lazy and random-access where the range is.
 ///
 /// The file uses `run_positions.h`, `assignment.h`, `evaluation.h`, `linear_expression.h`, `variable.h`, `literal.h`,
-/// `ids.h` and `attributes.h` of the library, and Abseil's checks. The outcomes use it.
+/// `typed_index.h` and `attributes.h` of the library, and Abseil's checks. The outcomes use it.
 
 #ifndef HYLIX_SOLVE_SOLUTION_H_AD62B383_7579_45B8_B525_B90C090A06BA
 #define HYLIX_SOLVE_SOLUTION_H_AD62B383_7579_45B8_B525_B90C090A06BA

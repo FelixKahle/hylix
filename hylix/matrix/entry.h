@@ -8,7 +8,7 @@
 /// for those of a column, a `Column` or a `Row` for the entries read by position. An entry by id and one by position
 /// are of two types, so one is never taken for the other.
 ///
-/// The file uses `ids.h`, `printing.h` and `attributes.h` of the library, and Abseil's printing. The compressed
+/// The file uses `typed_index.h`, `printing.h` and `attributes.h` of the library, and Abseil's printing. The compressed
 /// matrix, the views of the model's matrix and the model's adding of a column use it.
 
 #ifndef HYLIX_MATRIX_ENTRY_H_75CE847B_E6A3_4D99_8B02_698420E91133
@@ -35,7 +35,7 @@ namespace hylix
     ///
     /// @tparam I The type of the index: an id or a position.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     struct Entry
     {
         /// The index: the variable of an entry of a row, the constraint of an entry of a column, or the position of
@@ -76,7 +76,7 @@ namespace hylix
 ///
 /// @tparam I The type of the index.
 template<typename I>
-    requires(hylix::Id<I>)
+    requires(hylix::Index<I>)
 struct std::formatter<hylix::Entry<I>>
 {
 public:

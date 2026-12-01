@@ -12,8 +12,8 @@
 /// constraints are those and stand so: a basis kept from before a variable or a constraint was added or removed, or
 /// taken of another model, is data the model does not match, and is refused, in every build.
 ///
-/// The file uses `variable.h`, `ids.h`, `printing.h`, `attributes.h` and `id_table.h` of the library, `handle.h` and
-/// `position_iterator.h` of the collections, and Abseil's checks, printing and hashing. The model uses
+/// The file uses `variable.h`, `typed_index.h`, `printing.h`, `attributes.h` and `id_table.h` of the library,
+/// `handle.h` and `position_iterator.h` of the collections, and Abseil's checks, printing and hashing. The model uses
 /// it; `hylix.h` names it.
 
 #ifndef HYLIX_SOLVE_BASIS_H_BDFDFD14_65F2_4901_A5F9_605411454371

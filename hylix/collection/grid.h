@@ -15,7 +15,7 @@
 /// functions, `sum(flow[arc, kAll, period])` and `dot(cost, flow)`, as every range is.
 ///
 /// The file uses `handle.h`, `extents.h`, `grid_subscript.h` and `position_iterator.h` of the collections,
-/// `id_block.h`, `ids.h`, `number.h` and `attributes.h` of the foundation, `variable.h` of the expressions, and
+/// `id_block.h`, `typed_index.h`, `number.h` and `attributes.h` of the foundation, `variable.h` of the expressions, and
 /// Abseil's checks. `collections.h` names its aliases,
 /// and the model's `add_variables`, `add_binaries` and `add_constraints` give one.
 
@@ -331,7 +331,8 @@ namespace hylix
         /// @return `first + Σ indices[d] · strides[d]`.
         [[nodiscard]] constexpr std::size_t id_at(const std::array<std::size_t, kRank>& indices) const
         {
-            std::size_t id = first_.value();
+            // A default grid is empty and starts at the id that names nothing; its walk is counted from 0.
+            std::size_t id = is_none(first_) ? 0 : first_.value();
             for (const auto [index, stride] : std::views::zip(indices, strides_))
             {
                 id += index * stride;

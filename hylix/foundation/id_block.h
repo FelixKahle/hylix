@@ -6,17 +6,18 @@
 /// at once.
 ///
 /// `IdBlock<I>` holds a first id and a count, two words, and is a random-access, sized and borrowed view of the ids
-/// from the first on, in order. `IdBlockIterator<I>` holds the one id it stands at, so an iterator stays valid when
-/// the block that lent it is gone. It is the first range of the catalogue, and the pattern the other iterators of
-/// the library are written after.
+/// from the first on, in order. `IdBlockIterator<I>` holds the value of the one id it stands at, so an iterator stays
+/// valid when the block that lent it is gone. It is the first range of the catalogue, and the pattern the other
+/// iterators of the library are written after.
 ///
-/// The file uses `ids.h` for the concept of an id, and Abseil's checks. The model's `add_variables` and
+/// The file uses `typed_index.h` for the concept of an index, and Abseil's checks. The model's `add_variables` and
 /// `add_constraints` give a block, and every collection of variables or constraints is a view of one.
 
 #ifndef HYLIX_FOUNDATION_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
 #define HYLIX_FOUNDATION_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
 
 #include <compare>
+#include <concepts>
 #include <cstddef>
 #include <iterator>
 #include <limits>
@@ -29,18 +30,23 @@
 
 namespace hylix
 {
+    template<typename I>
+        requires(Index<I> && std::same_as<typename I::Value, std::size_t>)
+    class IdBlock;
+
     /// An iterator over consecutive ids: it stands at one id, and moving it by `n` moves it to the id whose value is
     /// `n` more.
     ///
     /// It is a random-access iterator whose element is the id itself, made when it is read, so reading it gives an
-    /// `I` and not a reference. It holds the id alone and points into nothing, so it is copyable, and a copy is an
-    /// iterator of the same ids. Moving it is arithmetic of the values modulo `2^N`, `N` the bits of a `std::size_t`,
-    /// so moving it never fails; an id it reaches names an element of its index space only within the block that
-    /// lent it. A default iterator stands at the default id, which names nothing.
+    /// `I` and not a reference. It holds the value of the id alone and points into nothing, so it is copyable, and a
+    /// copy is an iterator of the same ids. It makes the id only where it is read, so the iterator past the last id
+    /// of a block may stand at a value no id is made from, the one a space keeps for none. Moving it is arithmetic of
+    /// the values modulo `2^N`, `N` the bits of a `std::size_t`, so moving it never fails; an id it reaches names an
+    /// element of its index space only within the block that lent it. A default iterator stands at the value 0.
     ///
     /// @tparam I The type of the ids.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I> && std::same_as<typename I::Value, std::size_t>)
     class IdBlockIterator
     {
     public:
@@ -54,23 +60,25 @@ namespace hylix
         /// The type of the distance between two iterators.
         using difference_type = std::ptrdiff_t;
 
-        /// The iterator at the default id, which names nothing.
+        /// The iterator at the value 0.
         constexpr IdBlockIterator() = default;
 
         /// The iterator at `id`.
         ///
         /// @param id The id it stands at.
+        /// @pre `id` names an element.
         constexpr explicit IdBlockIterator(const I id)
-            : id_(id)
+            : value_(id.value())
         {
         }
 
         /// The id the iterator stands at.
         ///
         /// @return The id.
+        /// @pre The iterator stands at a value an id is made from.
         [[nodiscard]] constexpr I operator*() const
         {
-            return id_;
+            return I{value_};
         }
 
         /// The id `offset` past the one the iterator stands at.
@@ -87,7 +95,7 @@ namespace hylix
         /// @return This iterator.
         constexpr IdBlockIterator& operator++()
         {
-            id_ = I{id_.value() + 1};
+            value_ += 1;
             return *this;
         }
 
@@ -106,7 +114,7 @@ namespace hylix
         /// @return This iterator.
         constexpr IdBlockIterator& operator--()
         {
-            id_ = I{id_.value() - 1};
+            value_ -= 1;
             return *this;
         }
 
@@ -127,7 +135,7 @@ namespace hylix
         constexpr IdBlockIterator& operator+=(const difference_type offset)
         {
             // The conversion and the sum are both modulo `2^N`, so a negative offset subtracts its size exactly.
-            id_ = I{id_.value() + static_cast<std::size_t>(offset)};
+            value_ += static_cast<std::size_t>(offset);
             return *this;
         }
 
@@ -138,7 +146,7 @@ namespace hylix
         constexpr IdBlockIterator& operator-=(const difference_type offset)
         {
             // The conversion and the difference are both modulo `2^N`, so a negative offset adds its size exactly.
-            id_ = I{id_.value() - static_cast<std::size_t>(offset)};
+            value_ -= static_cast<std::size_t>(offset);
             return *this;
         }
 
@@ -184,13 +192,13 @@ namespace hylix
         [[nodiscard]] friend constexpr difference_type operator-(const IdBlockIterator stop,
                                                                  const IdBlockIterator start)
         {
-            DCHECK(apart(stop.id_.value(), start.id_.value()) <= kLargestDistance)
-                << "called `IdBlockIterator::operator-` with iterators at the values " << stop.id_.value() << " and "
-                << start.id_.value() << ", whose distance a `std::ptrdiff_t` does not hold";
+            DCHECK(apart(stop.value_, start.value_) <= kLargestDistance)
+                << "called `IdBlockIterator::operator-` with iterators at the values " << stop.value_ << " and "
+                << start.value_ << ", whose distance a `std::ptrdiff_t` does not hold";
 
             // The difference is taken modulo `2^N` and converted modulo `2^N`, which gives the signed distance
             // exactly where the precondition holds it within `difference_type`.
-            return static_cast<difference_type>(stop.id_.value() - start.id_.value());
+            return static_cast<difference_type>(stop.value_ - start.value_);
         }
 
         /// Whether two iterators stand at one id.
@@ -200,6 +208,16 @@ namespace hylix
         [[nodiscard]] friend constexpr std::strong_ordering operator<=>(IdBlockIterator, IdBlockIterator) = default;
 
     private:
+        friend class IdBlock<I>;
+
+        /// The iterator at the value `value`, which no id need be made from: the end of a block.
+        ///
+        /// @param value The value it stands at.
+        constexpr explicit IdBlockIterator(const std::size_t value)
+            : value_(value)
+        {
+        }
+
         /// The largest distance `difference_type` holds, as a `std::size_t`.
         static constexpr std::size_t kLargestDistance =
             // Exact: the largest `std::ptrdiff_t` is positive and below the largest `std::size_t`.
@@ -215,8 +233,8 @@ namespace hylix
             return first < second ? second - first : first - second;
         }
 
-        /// The id the iterator stands at; the default id for a default iterator.
-        I id_{};
+        /// The value of the id the iterator stands at.
+        std::size_t value_ = 0;
     };
 
     /// A run of consecutive ids: the ids from `first()` on, `size()` of them, in order.
@@ -226,11 +244,11 @@ namespace hylix
     /// nothing. Two words, trivially copyable, passed by value.
     ///
     /// @tparam I The type of the ids.
-    /// @invariant `first().value() + size()` does not pass the largest `std::size_t`, so the value one past the last
-    ///     id is a value. A block therefore never holds the default id, whose value is the largest; an empty block
-    ///     may start at it.
+    /// @invariant `first()` names an element, or the block is empty: an empty block may start at the id that names
+    ///     nothing. The value of `first()` and `size()` together do not pass the largest `std::size_t`, so the value
+    ///     one past the last id is a value; the iterator past the last id holds it without making an id of it.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I> && std::same_as<typename I::Value, std::size_t>)
     class IdBlock : public std::ranges::view_interface<IdBlock<I>>
     {
     public:
@@ -238,13 +256,16 @@ namespace hylix
         ///
         /// @param first The first id of the block; it is the first id even of an empty block.
         /// @param size The number of ids.
+        /// @pre `first` names an element, or `size` is 0.
         /// @pre `first.value() + size` does not pass the largest `std::size_t`.
         constexpr IdBlock(const I first, const std::size_t size)
             : first_(first)
             , size_(size)
         {
-            DCHECK(size <= std::numeric_limits<std::size_t>::max() - first.value())
-                << "called `IdBlock::IdBlock` with a first id of value " << first.value() << " and size " << size
+            DCHECK(size == 0 || !is_none(first))
+                << "called `IdBlock::IdBlock` with " << first << " and size " << size << ", which has no first id";
+            DCHECK(size <= std::numeric_limits<std::size_t>::max() - first_value())
+                << "called `IdBlock::IdBlock` with a first id of value " << first_value() << " and size " << size
                 << ", which run past the largest std::size_t";
         }
 
@@ -274,7 +295,7 @@ namespace hylix
             DCHECK(position < size_) << "called `IdBlock::operator[]` with position " << position
                                      << ", past a block of size " << size_;
 
-            return I{first_.value() + position};
+            return I{first_value() + position};
         }
 
         /// The first id of the block, as the first element of the range.
@@ -283,8 +304,7 @@ namespace hylix
         /// @pre `size() > 0`.
         [[nodiscard]] constexpr I front() const
         {
-            DCHECK(size_ > 0) << "called `IdBlock::front` on an empty block, which starts at the value "
-                              << first_.value();
+            DCHECK(size_ > 0) << "called `IdBlock::front` on an empty block, which starts at " << first_;
 
             return first_;
         }
@@ -295,19 +315,18 @@ namespace hylix
         /// @pre `size() > 0`.
         [[nodiscard]] constexpr I back() const
         {
-            DCHECK(size_ > 0) << "called `IdBlock::back` on an empty block, which starts at the value "
-                              << first_.value();
+            DCHECK(size_ > 0) << "called `IdBlock::back` on an empty block, which starts at " << first_;
 
-            return I{first_.value() + (size_ - 1)};
+            return I{first_value() + (size_ - 1)};
         }
 
         /// Whether `id` is one of the ids of the block.
         ///
         /// @param id The id asked for.
-        /// @return `true` where `first().value() <= id.value() < first().value() + size()`.
+        /// @return `true` where `id` names an element and `first().value() <= id.value() < first().value() + size()`.
         [[nodiscard]] constexpr bool contains(const I id) const
         {
-            return first_.value() <= id.value() && id.value() - first_.value() < size_;
+            return !is_none(id) && first_value() <= id.value() && id.value() - first_value() < size_;
         }
 
         /// The iterator at the first id.
@@ -315,7 +334,7 @@ namespace hylix
         /// @return The iterator at `first()`.
         [[nodiscard]] constexpr IdBlockIterator<I> begin() const
         {
-            return IdBlockIterator<I>(first_);
+            return IdBlockIterator<I>(first_value());
         }
 
         /// The iterator past the last id.
@@ -324,10 +343,19 @@ namespace hylix
         [[nodiscard]] constexpr IdBlockIterator<I> end() const
         {
             // A value, by the invariant.
-            return IdBlockIterator<I>(I{first_.value() + size_});
+            return IdBlockIterator<I>(first_value() + size_);
         }
 
     private:
+        /// The value the ids of the block are counted from: that of `first()`, or 0 for an empty block that starts at
+        /// the id that names nothing.
+        ///
+        /// @return The value of the first id, where it names one.
+        [[nodiscard]] constexpr std::size_t first_value() const
+        {
+            return is_none(first_) ? 0 : first_.value();
+        }
+
         /// The first id.
         I first_;
         /// The number of ids.
@@ -341,7 +369,7 @@ namespace std::ranges // NOLINT(bugprone-std-namespace-modification)
 {
     /// A block of ids is a borrowed range: each of its iterators holds the id it stands at and points into nothing.
     template<typename I>
-        requires(hylix::Id<I>)
+        requires(hylix::Index<I> && std::same_as<typename I::Value, std::size_t>)
     inline constexpr bool enable_borrowed_range<hylix::IdBlock<I>> = true;
 } // namespace std::ranges
 

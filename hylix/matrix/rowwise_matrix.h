@@ -10,8 +10,8 @@
 /// entries by variable, `Entry<VariableId>`, or by its position, as entries by column, `Entry<Column>`; and the arrays
 /// are lent whole for a kernel of the caller's own.
 ///
-/// The file uses `matrix_arrays.h`, `id_positions.h`, `vector_entries.h`, `positions.h`, `id_block.h` and `ids.h` of
-/// the library, and Abseil's checks. The model lends it, and `hylix.h` names it.
+/// The file uses `matrix_arrays.h`, `id_positions.h`, `vector_entries.h`, `positions.h`, `id_block.h` and
+/// `typed_index.h` of the library, and Abseil's checks. The model lends it, and `hylix.h` names it.
 
 #ifndef HYLIX_MATRIX_ROWWISE_MATRIX_H_6E97240B_75DE_4D2C_8736_70E001CBE801
 #define HYLIX_MATRIX_ROWWISE_MATRIX_H_6E97240B_75DE_4D2C_8736_70E001CBE801

@@ -9,8 +9,8 @@
 /// a constraint, not a `bool`: `Variable` has no `==` that answers one, and asks whether two variables are one by
 /// `x.id() == y.id()`.
 ///
-/// The file uses `ids.h`, `printing.h`, `attributes.h`, `term_sink.h` and `linear_expression.h` of the library, and
-/// Abseil's printing. Every header that builds expressions uses it.
+/// The file uses `typed_index.h`, `printing.h`, `attributes.h`, `term_sink.h` and `linear_expression.h` of the library,
+/// and Abseil's printing. Every header that builds expressions uses it.
 
 #ifndef HYLIX_EXPRESSION_VARIABLE_H_88FD43F4_61EC_4DE5_8EB9_B27BB3394D10
 #define HYLIX_EXPRESSION_VARIABLE_H_88FD43F4_61EC_4DE5_8EB9_B27BB3394D10

@@ -11,9 +11,9 @@
 /// and keeps its column private. It is a `Point`, so `evaluate` and its own `value` read it. A partial assignment is
 /// the caller's own list of the values of some variables: a variable set twice holds its last value.
 ///
-/// The file uses `evaluation.h`, `linear_expression.h`, `variable.h`, `ids.h` and `attributes.h` of the library,
-/// `position_iterator.h` of the collections, and Abseil's checks and hash table. The model and the solutions use it;
-/// `hylix.h` names it.
+/// The file uses `evaluation.h`, `linear_expression.h`, `variable.h`, `typed_index.h` and `attributes.h` of the
+/// library, `position_iterator.h` of the collections, and Abseil's checks and hash table. The model and the solutions
+/// use it; `hylix.h` names it.
 
 #ifndef HYLIX_SOLVE_ASSIGNMENT_H_00D285E8_9B09_48A4_A705_9EF81E13F78C
 #define HYLIX_SOLVE_ASSIGNMENT_H_00D285E8_9B09_48A4_A705_9EF81E13F78C
@@ -184,7 +184,7 @@ namespace hylix
         /// @return `true` where the id lies below `size()`.
         [[nodiscard]] bool has_value(const Variable variable) const
         {
-            return variable.id().value() < values_.size();
+            return !is_none(variable.id()) && variable.id().value() < values_.size();
         }
 
         /// The value of `variable`.

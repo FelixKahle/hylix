@@ -9,8 +9,8 @@
 /// `AppendedTerms`, which keeps every term in the order it arrived and adds up the constant, and two of those
 /// compare with `==` and print where a test fails.
 ///
-/// The file uses `linear_expression.h`, `term_sink.h`, `ids.h`, `printing.h` and `attributes.h` of the library, and
-/// Abseil's printing. The tests of the expressions use it.
+/// The file uses `linear_expression.h`, `term_sink.h`, `typed_index.h`, `printing.h` and `attributes.h` of the library,
+/// and Abseil's printing. The tests of the expressions use it.
 
 #ifndef HYLIX_TESTING_TERMS_OF_H_541F32DB_BE38_4376_8F7D_7580EA7C0678
 #define HYLIX_TESTING_TERMS_OF_H_541F32DB_BE38_4376_8F7D_7580EA7C0678

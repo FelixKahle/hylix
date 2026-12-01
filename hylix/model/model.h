@@ -117,7 +117,7 @@ namespace hylix
     ///
     /// @tparam I The type of the id: `VariableId` or `ConstraintId`.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     struct BoundsChange
     {
         /// The id of the element.
@@ -2507,7 +2507,7 @@ namespace hylix
         /// @param extents The shape.
         /// @param base The base of the names; absent or empty for none.
         template<typename I, std::size_t kRank>
-            requires(Id<I> && kRank >= 1)
+            requires(Index<I> && kRank >= 1)
         void name_grid(IdBlock<I> block, const Extents<kRank>& extents, std::optional<std::string_view> base);
 
         /// Names each element of `map`, `base[k]`, where `base` is not empty.
@@ -2532,7 +2532,7 @@ namespace hylix
         /// @return The changes, in the order of the elements.
         /// @pre `elements` and `bounds` have as many elements.
         template<typename I, typename Elements, typename BoundsRange, typename IdOfElement>
-            requires(Id<I> && std::ranges::input_range<Elements> && std::ranges::input_range<BoundsRange> &&
+            requires(Index<I> && std::ranges::input_range<Elements> && std::ranges::input_range<BoundsRange> &&
                      std::invocable<IdOfElement&, std::ranges::range_reference_t<Elements>>)
         [[nodiscard]] static std::vector<BoundsChange<I>> changes_of(Elements& elements, BoundsRange& bounds,
                                                                      IdOfElement id_of_element);

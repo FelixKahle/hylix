@@ -10,7 +10,8 @@
 /// one `double`, and allocates nothing. The solution, the assignment and the incumbent of a solve are points, and
 /// their `value(expression)` is this function.
 ///
-/// The file uses `variable.h`, `linear_expression.h` and `ids.h` of the library. The outcomes of a solve use it.
+/// The file uses `variable.h`, `linear_expression.h` and `typed_index.h` of the library. The outcomes of a solve use
+/// it.
 
 #ifndef HYLIX_EXPRESSION_EVALUATION_H_BC33D98C_B885_466A_A2D0_5AD46ACEAAE4
 #define HYLIX_EXPRESSION_EVALUATION_H_BC33D98C_B885_466A_A2D0_5AD46ACEAAE4

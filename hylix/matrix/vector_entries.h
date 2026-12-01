@@ -13,8 +13,8 @@
 /// `RowEntries` and `ColumnEntries` are the two forms of `VectorEntries` a model lends, named in `rowwise_matrix.h`
 /// and `columnwise_matrix.h`.
 ///
-/// The file uses `entry.h`, `positions.h`, `ids.h` of the library, `position_iterator.h` of the collections, and
-/// Abseil's checks. The views of the model's matrix use it.
+/// The file uses `entry.h`, `positions.h`, `typed_index.h` of the library, `position_iterator.h` of the collections,
+/// and Abseil's checks. The views of the model's matrix use it.
 
 #ifndef HYLIX_MATRIX_VECTOR_ENTRIES_H_C404B451_2851_415A_9BD7_D4C24A18E9DE
 #define HYLIX_MATRIX_VECTOR_ENTRIES_H_C404B451_2851_415A_9BD7_D4C24A18E9DE
@@ -40,7 +40,7 @@ namespace hylix
     /// @invariant It views two arrays it does not own, of one length; they must stay alive and unchanged while it is
     ///     read.
     template<typename P>
-        requires(Id<P>)
+        requires(Index<P>)
     class PositionEntryReader
     {
     public:
@@ -85,7 +85,7 @@ namespace hylix
     ///
     /// @tparam P The type of the positions.
     template<typename P>
-        requires(Id<P>)
+        requires(Index<P>)
     using PositionEntriesIterator = PositionIterator<PositionEntryReader<P>>;
 
     /// One vector of a matrix of HiGHS's, a row or a column, as its entries by position: `Entry<Column>` for a row,
@@ -101,7 +101,7 @@ namespace hylix
     ///     `columnwise()`, and for a row-wise array by every call that turns HiGHS's matrix column-wise (`set_start`,
     ///     `set_basis`, `primal_ray`, `ranging`, `compute_iis`, `assess`).
     template<typename P>
-        requires(Id<P>)
+        requires(Index<P>)
     class PositionEntries : public std::ranges::view_interface<PositionEntries<P>>
     {
     public:
@@ -190,7 +190,7 @@ namespace hylix
     /// @invariant It views the vector's two arrays and the model's table of the live id at each position, none of
     ///     which it owns; they must stay alive and unchanged while it is read.
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     class VectorEntryReader
     {
     public:
@@ -236,7 +236,7 @@ namespace hylix
     /// @tparam I The type of the ids.
     /// @tparam P The type of the positions.
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     using VectorEntriesIterator = PositionIterator<VectorEntryReader<I, P>>;
 
     /// One vector of the model's matrix as its entries by id: `Entry<VariableId>` for a row, `Entry<ConstraintId>`
@@ -253,7 +253,7 @@ namespace hylix
     ///     `columnwise()`, and for a row-wise array by every call that turns HiGHS's matrix column-wise (`set_start`,
     ///     `set_basis`, `primal_ray`, `ranging`, `compute_iis`, `assess`).
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     class VectorEntries : public std::ranges::view_interface<VectorEntries<I, P>>
     {
     public:
@@ -321,12 +321,12 @@ namespace std::ranges // NOLINT(bugprone-std-namespace-modification)
 {
     /// The entries of a vector by position are a borrowed range: their iterators hold the arrays they read.
     template<typename P>
-        requires(hylix::Id<P>)
+        requires(hylix::Index<P>)
     inline constexpr bool enable_borrowed_range<hylix::PositionEntries<P>> = true;
 
     /// The entries of a vector by id are a borrowed range: their iterators hold the arrays they read.
     template<typename I, typename P>
-        requires(hylix::Id<I> && hylix::Id<P>)
+        requires(hylix::Index<I> && hylix::Index<P>)
     inline constexpr bool enable_borrowed_range<hylix::VectorEntries<I, P>> = true;
 } // namespace std::ranges
 

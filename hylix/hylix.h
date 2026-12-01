@@ -14,27 +14,28 @@
 ///
 /// It lends: what a type's printing hook writes into, `StringifySink`, so that a key of the user's own type names the
 /// elements of a map by its `AbslStringify`, and the one way a number prints, `foundation/printing.h`; the number of
-/// the library and the infinite bound, `foundation/number.h`; the ids of variables and constraints, `foundation/ids.h`;
-/// a run of consecutive ids, `foundation/id_block.h`; the expressions: what one is, `expression/linear_expression.h`,
-/// the variable, `expression/variable.h`, binary variables and literals, `expression/literal.h`, the term,
-/// `expression/term.h`, the owning expression, `expression/lin_expr.h`, the operators, `expression/arithmetic.h`,
-/// `sum`, `expression/summation.h`, `dot`, `expression/weighted_sum.h`, and the value at a point,
-/// `expression/evaluation.h`; the constraints: the interval of a row or a variable, `constraint/bounds.h`, the
-/// constraint, `constraint/linear_constraint.h`, the comparisons that build one, `constraint/comparison.h`, and logic
-/// over binaries, `constraint/logic.h`; the collections: what a collection lends per element, `collection/handle.h`,
-/// the shape of an array and the arguments of its subscript, `collection/extents.h`, the array, `collection/grid.h`,
-/// the weights of an array given with their shape, `collection/shaped_coefficients.h`, the map, `collection/keyed.h`,
-/// every combination of several ranges, `collection/product.h`, and the names of the arrays and maps of variables and
-/// constraints, `collection/collections.h`; the matrix: where a variable and a constraint stand in HiGHS and an array
-/// of HiGHS's indices read as positions, `matrix/positions.h`, an entry of a vector, `matrix/entry.h`, the lookup from
-/// an id to its position, `matrix/id_positions.h`, a compressed matrix known to be well formed,
-/// `matrix/compressed_matrix.h`, one vector of HiGHS's matrix by position or by id, `matrix/vector_entries.h`, and
-/// HiGHS's matrix row-wise, `matrix/rowwise_matrix.h`, and column-wise, `matrix/columnwise_matrix.h`; the model: what a
-/// variable is made with, `model/variable_spec.h`, the sense of the objective, `model/objective_sense.h`, why an
-/// indicator is refused, `model/indicator_refusal.h`, why a model's file is refused, `model/file_error.h`, and the
-/// model itself, `model/model.h`; solving: how many threads a run may use, `solve/thread_count.h`, a limit and the unit
-/// of time, `solve/limit.h`, the method, `solve/method.h`, the switch HiGHS may choose, `solve/on_off_choose.h`, a set
-/// of flags, `solve/flags.h`, the typed setting, `solve/setting.h`, and the families of settings: of a run,
+/// the library and the infinite bound, `foundation/number.h`; the ids of variables and constraints,
+/// `foundation/typed_index.h`; a run of consecutive ids, `foundation/id_block.h`; the expressions: what one is,
+/// `expression/linear_expression.h`, the variable, `expression/variable.h`, binary variables and literals,
+/// `expression/literal.h`, the term, `expression/term.h`, the owning expression, `expression/lin_expr.h`, the
+/// operators, `expression/arithmetic.h`, `sum`, `expression/summation.h`, `dot`, `expression/weighted_sum.h`, and the
+/// value at a point, `expression/evaluation.h`; the constraints: the interval of a row or a variable,
+/// `constraint/bounds.h`, the constraint, `constraint/linear_constraint.h`, the comparisons that build one,
+/// `constraint/comparison.h`, and logic over binaries, `constraint/logic.h`; the collections: what a collection lends
+/// per element, `collection/handle.h`, the shape of an array and the arguments of its subscript,
+/// `collection/extents.h`, the array, `collection/grid.h`, the weights of an array given with their shape,
+/// `collection/shaped_coefficients.h`, the map, `collection/keyed.h`, every combination of several ranges,
+/// `collection/product.h`, and the names of the arrays and maps of variables and constraints,
+/// `collection/collections.h`; the matrix: where a variable and a constraint stand in HiGHS and an array of HiGHS's
+/// indices read as positions, `matrix/positions.h`, an entry of a vector, `matrix/entry.h`, the lookup from an id to
+/// its position, `matrix/id_positions.h`, a compressed matrix known to be well formed, `matrix/compressed_matrix.h`,
+/// one vector of HiGHS's matrix by position or by id, `matrix/vector_entries.h`, and HiGHS's matrix row-wise,
+/// `matrix/rowwise_matrix.h`, and column-wise, `matrix/columnwise_matrix.h`; the model: what a variable is made with,
+/// `model/variable_spec.h`, the sense of the objective, `model/objective_sense.h`, why an indicator is refused,
+/// `model/indicator_refusal.h`, why a model's file is refused, `model/file_error.h`, and the model itself,
+/// `model/model.h`; solving: how many threads a run may use, `solve/thread_count.h`, a limit and the unit of time,
+/// `solve/limit.h`, the method, `solve/method.h`, the switch HiGHS may choose, `solve/on_off_choose.h`, a set of flags,
+/// `solve/flags.h`, the typed setting, `solve/setting.h`, and the families of settings: of a run,
 /// `solve/settings/run.h`, of the log, `solve/settings/log.h`, of the tree search, `solve/settings/mip.h`, the
 /// tolerances, `solve/settings/tolerances.h`, the limits of a model's numbers, `solve/settings/model_limits.h`, of the
 /// simplex method, `solve/settings/simplex.h`, of the barrier method, `solve/settings/barrier.h`, of the first-order

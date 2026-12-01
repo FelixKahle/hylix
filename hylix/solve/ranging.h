@@ -13,8 +13,8 @@
 /// constraints live when it was made, and no record of HiGHS's sentinels: an end HiGHS marks by an infinity is
 /// absent, and no element, HiGHS's -1, is absent too.
 ///
-/// The file uses `variable.h`, `ids.h` and `attributes.h` of the library, `handle.h` and `position_iterator.h` of the
-/// collections, and Abseil's checks. The model uses it; `hylix.h` names it.
+/// The file uses `variable.h`, `typed_index.h` and `attributes.h` of the library, `handle.h` and `position_iterator.h`
+/// of the collections, and Abseil's checks. The model uses it; `hylix.h` names it.
 
 #ifndef HYLIX_SOLVE_RANGING_H_621D9549_AE42_4E2D_8F7D_AF5736CA13D0
 #define HYLIX_SOLVE_RANGING_H_621D9549_AE42_4E2D_8F7D_AF5736CA13D0

@@ -8,8 +8,8 @@
 /// every element of a `LinExpr`. Its coefficient is finite, held by its one constructor, so whatever is made of
 /// terms needs no second check.
 ///
-/// The file uses `ids.h`, `number.h`, `printing.h`, `attributes.h`, `term_sink.h` and `linear_expression.h` of the
-/// library, and Abseil's checks and printing. The operators, `LinExpr` and the model's rows use it.
+/// The file uses `typed_index.h`, `number.h`, `printing.h`, `attributes.h`, `term_sink.h` and `linear_expression.h` of
+/// the library, and Abseil's checks and printing. The operators, `LinExpr` and the model's rows use it.
 
 #ifndef HYLIX_EXPRESSION_TERM_H_C4237D7D_AB55_4FBA_A211_5A7E38069FD2
 #define HYLIX_EXPRESSION_TERM_H_C4237D7D_AB55_4FBA_A211_5A7E38069FD2

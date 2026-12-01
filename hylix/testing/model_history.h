@@ -13,8 +13,8 @@
 /// HiGHS holds the same model after either history, so every position a test reads back is the same in both; every
 /// id the test expects is asked of the fixture, `variable_id(place)` and `constraint_id(place)`.
 ///
-/// The file uses `model.h`, `variable_spec.h`, `bounds.h`, `comparison.h`, `arithmetic.h`, `variable.h` and `ids.h`
-/// of the library, Abseil's printing and GoogleTest. The tests of the model use it.
+/// The file uses `model.h`, `variable_spec.h`, `bounds.h`, `comparison.h`, `arithmetic.h`, `variable.h` and
+/// `typed_index.h` of the library, Abseil's printing and GoogleTest. The tests of the model use it.
 
 #ifndef HYLIX_TESTING_MODEL_HISTORY_H_14FC2A0C_CF28_4F14_A4B3_CD74547EDE72
 #define HYLIX_TESTING_MODEL_HISTORY_H_14FC2A0C_CF28_4F14_A4B3_CD74547EDE72
