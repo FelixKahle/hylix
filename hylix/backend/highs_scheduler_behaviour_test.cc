@@ -450,13 +450,17 @@ namespace hylix
         }
 
         // Two threads, each with a scheduler of its own size, solve at once; each keeps its own count and
-        // reaches its optimum. Each thread waits for the other's scheduler for at most two seconds.
+        // reaches its optimum. Each thread waits for the other's scheduler, and then for the other's count of the
+        // process's threads, for at most two seconds each: so that neither solves, ends its scheduler or ends before
+        // both have counted, and each count sees both threads and both schedulers' workers.
         TEST(HighsSchedulerBehaviourTest, TwoThreadsSolveAtOnceEachOnItsOwnScheduler)
         {
             const std::size_t before = settled_process_thread_count();
             std::atomic<int> made = 0;
+            std::atomic<int> counted = 0;
             std::array<bool, 2> sized = {false, false};
             std::array<bool, 2> together = {false, false};
+            std::array<bool, 2> counted_together = {false, false};
             std::array<HighsModelStatus, 2> statuses = {HighsModelStatus::kNotset, HighsModelStatus::kNotset};
             std::array<std::size_t, 2> threads_inside = {0, 0};
             const auto solve_on = [&](const std::size_t place, const std::size_t size)
@@ -468,6 +472,11 @@ namespace hylix
                     return made.load() == 2;
                 }, std::chrono::milliseconds(2000));
                 threads_inside[place] = process_thread_count();
+                ++counted;
+                counted_together[place] = wait_until([&counted]
+                {
+                    return counted.load() == 2;
+                }, std::chrono::milliseconds(2000));
                 Highs highs;
                 ASSERT_TRUE(testing::make_quiet_and_bounded(highs, 0));
                 make_knapsack(highs);
@@ -485,9 +494,10 @@ namespace hylix
             EXPECT_TRUE(sized[1]);
             EXPECT_EQ(statuses[0], HighsModelStatus::kOptimal);
             EXPECT_EQ(statuses[1], HighsModelStatus::kOptimal);
-            ASSERT_TRUE(together[0] && together[1]);
+            ASSERT_TRUE(together[0] && together[1] && counted_together[0] && counted_together[1]);
             // The two threads of the test and the 1 + 2 workers of their schedulers, at least.
             EXPECT_GE(threads_inside[0], before + 2 + 3);
+            EXPECT_GE(threads_inside[1], before + 2 + 3);
             EXPECT_TRUE(process_thread_count_falls_to(before));
         }
 
