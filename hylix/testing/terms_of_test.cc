@@ -7,9 +7,9 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/term_sink.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/terms_of.h"
 
 namespace hylix::testing

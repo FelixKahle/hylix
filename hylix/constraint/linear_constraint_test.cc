@@ -13,6 +13,8 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/printing.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/constraint/bounds.h"
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/expression/arithmetic.h"
@@ -23,8 +25,6 @@
 #include "hylix/expression/term.h"
 #include "hylix/expression/term_sink.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/printing.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/terms_of.h"
 
 namespace hylix

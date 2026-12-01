@@ -12,12 +12,12 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/printing.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/arithmetic.h"
 #include "hylix/expression/expression_text.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/printing.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

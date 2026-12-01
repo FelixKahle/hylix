@@ -28,6 +28,8 @@
 
 #include "absl/log/check.h"
 
+#include "hylix/base/id_block.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/collections.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/handle.h"
@@ -35,8 +37,6 @@
 #include "hylix/constraint/bounds.h"
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/model/block_names.h"
 #include "hylix/model/model.h"
 #include "hylix/model/projections.h"

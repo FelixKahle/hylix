@@ -26,11 +26,11 @@
 #include <type_traits>
 #include <utility>
 
+#include "hylix/base/attributes.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/term_sink.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/walk.h"
-#include "hylix/foundation/attributes.h"
 
 namespace hylix
 {

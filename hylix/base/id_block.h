@@ -13,8 +13,8 @@
 /// The file uses `typed_index.h` for the concept of an index, and Abseil's checks. The model's `add_variables` and
 /// `add_constraints` give a block, and every collection of variables or constraints is a view of one.
 
-#ifndef HYLIX_FOUNDATION_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
-#define HYLIX_FOUNDATION_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
+#ifndef HYLIX_BASE_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
+#define HYLIX_BASE_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
 
 #include <compare>
 #include <concepts>
@@ -26,7 +26,7 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/typed_index.h"
+#include "hylix/base/typed_index.h"
 
 namespace hylix
 {
@@ -383,4 +383,4 @@ namespace hylix
                   sizeof(IdBlock<VariableId>) == 2 * sizeof(std::size_t));
 } // namespace hylix
 
-#endif // HYLIX_FOUNDATION_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C
+#endif // HYLIX_BASE_ID_BLOCK_H_35C58E3A_0A74_4D49_A918_E4069B609E5C

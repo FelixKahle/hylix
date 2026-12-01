@@ -19,6 +19,7 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/typed_index.h"
 #include "hylix/constraint/bounds.h"
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/constraint/literal_sum.h"
@@ -29,7 +30,6 @@
 #include "hylix/expression/nodes.h"
 #include "hylix/expression/summation.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/terms_of.h"
 #include "hylix/testing/truth_table.h"

@@ -10,7 +10,7 @@
 /// which keeps the dimension whole; or a `Slice`, which keeps part of it and moves the first id. Each argument is
 /// made a `DimensionCut`, and the cuts are folded once into the handle or the grid the subscript gives.
 ///
-/// The file uses `extents.h` of the collections for `All` and `Slice`, and `number.h` of the foundation. `grid.h`
+/// The file uses `extents.h` of the collections for `All` and `Slice`, and `number.h` of the base. `grid.h`
 /// uses it.
 
 #ifndef HYLIX_COLLECTION_GRID_SUBSCRIPT_H_8AEB5B8C_6D66_48E3_8C8B_4A36EA48FC8A
@@ -20,8 +20,8 @@
 #include <cstddef>
 #include <optional>
 
+#include "hylix/base/number.h"
 #include "hylix/collection/extents.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

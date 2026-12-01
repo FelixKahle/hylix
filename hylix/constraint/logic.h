@@ -26,6 +26,7 @@
 #include <cstddef>
 #include <utility>
 
+#include "hylix/base/attributes.h"
 #include "hylix/constraint/comparison.h"
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/constraint/literal_sum.h"
@@ -33,7 +34,6 @@
 #include "hylix/expression/nodes.h"
 #include "hylix/expression/summation.h"
 #include "hylix/expression/walk.h"
-#include "hylix/foundation/attributes.h"
 
 namespace hylix
 {

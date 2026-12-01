@@ -11,6 +11,9 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/id_block.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/grid.h"
 #include "hylix/collection/shaped_coefficients.h"
@@ -18,9 +21,6 @@
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/weighted_sum.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/terms_of.h"
 

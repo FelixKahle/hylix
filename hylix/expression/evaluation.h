@@ -21,9 +21,9 @@
 #include <optional>
 #include <type_traits>
 
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

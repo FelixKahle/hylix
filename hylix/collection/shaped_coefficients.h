@@ -14,7 +14,7 @@
 /// its own indices, so an `std::mdspan` of any layout weighs each element by the number at its indices.
 ///
 /// The file uses `grid.h` and `extents.h` of the collections, `weighted_sum.h`, `walk.h` and `linear_expression.h` of
-/// the expressions, `number.h` and `attributes.h` of the foundation, and Abseil's checks and printing. The map
+/// the expressions, `number.h` and `attributes.h` of the base, and Abseil's checks and printing. The map
 /// `hylix.h` lends it.
 
 #ifndef HYLIX_COLLECTION_SHAPED_COEFFICIENTS_H_423D7041_C35C_4145_A26F_3D8F28818663
@@ -33,13 +33,13 @@
 #include "absl/log/check.h"
 #include "absl/strings/str_cat.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/grid.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/walk.h"
 #include "hylix/expression/weighted_sum.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

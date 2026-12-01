@@ -21,8 +21,8 @@
 #include <ranges>
 #include <type_traits>
 
+#include "hylix/base/number.h"
 #include "hylix/expression/linear_expression.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

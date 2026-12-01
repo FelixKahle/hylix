@@ -5,7 +5,7 @@
 #include "highs/lp_data/HighsStatus.h"
 
 #include "hylix/backend/highs_status.h"
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 
 namespace hylix
 {

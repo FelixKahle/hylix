@@ -27,12 +27,12 @@
 
 #include "absl/log/check.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/evaluation.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/solve/assignment.h"
 #include "hylix/solve/run_positions.h"
 

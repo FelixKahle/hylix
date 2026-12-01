@@ -6,10 +6,10 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/typed_index.h"
 #include "hylix/constraint/comparison.h"
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/model/projections.h"
 #include "hylix/model/variable_spec.h"
 

@@ -53,7 +53,7 @@ LICENCE = ("// Copyright 2026 Felix Kahle", "// SPDX-License-Identifier: MIT OR 
 WIDTH = 120
 
 #: The file that may name a compiler extension, by its path from the repository root.
-ATTRIBUTES = "hylix/foundation/attributes.h"
+ATTRIBUTES = "hylix/base/attributes.h"
 
 #: The hash of a header guard: a UUID in upper case, its dashes as underscores.
 HASH = r"[0-9A-F]{8}_[0-9A-F]{4}_[0-9A-F]{4}_[0-9A-F]{4}_[0-9A-F]{12}"

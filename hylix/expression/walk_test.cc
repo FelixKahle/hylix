@@ -12,9 +12,9 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/number.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/walk.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

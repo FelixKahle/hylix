@@ -39,8 +39,8 @@
 /// The file uses `attributes.h` and `printing.h` of the library, and Abseil's checks, printing and hashing. Every
 /// header that names an element by its index uses it. A reader starts at `TypedIndex`.
 
-#ifndef HYLIX_FOUNDATION_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
-#define HYLIX_FOUNDATION_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
+#ifndef HYLIX_BASE_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
+#define HYLIX_BASE_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
 
 #include <compare>
 #include <concepts>
@@ -60,8 +60,8 @@
 #include "absl/strings/str_cat.h"
 #include "absl/strings/str_format.h"
 
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/printing.h"
+#include "hylix/base/attributes.h"
+#include "hylix/base/printing.h"
 
 namespace hylix
 {
@@ -419,4 +419,4 @@ namespace hylix
     static_assert(std::formattable<VariableId, char> && std::formattable<ConstraintId, char>);
 } // namespace hylix
 
-#endif // HYLIX_FOUNDATION_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
+#endif // HYLIX_BASE_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291

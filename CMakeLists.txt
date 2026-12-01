@@ -97,10 +97,10 @@ target_sources(hylix
         BASE_DIRS "${PROJECT_SOURCE_DIR}"
         FILES
             hylix/hylix.h
-            hylix/foundation/printing.h
-            hylix/foundation/number.h
-            hylix/foundation/typed_index.h
-            hylix/foundation/id_block.h
+            hylix/base/printing.h
+            hylix/base/number.h
+            hylix/base/typed_index.h
+            hylix/base/id_block.h
             hylix/expression/linear_expression.h
             hylix/expression/variable.h
             hylix/expression/literal.h
@@ -167,7 +167,7 @@ target_sources(hylix
         TYPE HEADERS
         BASE_DIRS "${PROJECT_SOURCE_DIR}"
         FILES
-            hylix/foundation/attributes.h
+            hylix/base/attributes.h
             hylix/expression/term_sink.h
             hylix/expression/nodes.h
             hylix/expression/operands.h
@@ -269,8 +269,8 @@ if(HYLIX_BUILD_TESTS)
     endif()
     target_link_libraries(hylix_testing PUBLIC hylix::hylix GTest::gtest PRIVATE highs::highs hylix_development)
 
-    # One test binary per tested file, named for its path: `hylix/foundation/attributes_test.cc` is the target
-    # `hylix_foundation_attributes_test`.
+    # One test binary per tested file, named for its path: `hylix/base/attributes_test.cc` is the target
+    # `hylix_base_attributes_test`.
     #
     # `HIGHS` links HiGHS itself and passes on its include directories, for the few tests that call HiGHS directly:
     # those that pin a behaviour of HiGHS the library rests on.
@@ -307,13 +307,13 @@ if(HYLIX_BUILD_TESTS)
     set(hylix_test_files "${PROJECT_BINARY_DIR}/test_files/")
     file(MAKE_DIRECTORY "${hylix_test_files}")
 
-    hylix_add_test(hylix/foundation/attributes_test.cc)
-    hylix_add_test(hylix/foundation/standard_library_test.cc)
-    hylix_add_test(hylix/foundation/comparison_rewrite_test.cc)
-    hylix_add_test(hylix/foundation/printing_test.cc)
-    hylix_add_test(hylix/foundation/number_test.cc)
-    hylix_add_test(hylix/foundation/typed_index_test.cc)
-    hylix_add_test(hylix/foundation/id_block_test.cc)
+    hylix_add_test(hylix/base/attributes_test.cc)
+    hylix_add_test(hylix/base/standard_library_test.cc)
+    hylix_add_test(hylix/base/comparison_rewrite_test.cc)
+    hylix_add_test(hylix/base/printing_test.cc)
+    hylix_add_test(hylix/base/number_test.cc)
+    hylix_add_test(hylix/base/typed_index_test.cc)
+    hylix_add_test(hylix/base/id_block_test.cc)
     hylix_add_test(hylix/testing/terms_of_test.cc)
     # One test asks the system for 2^62 bytes and reads that it is refused. AddressSanitizer ends the program on such
     # a request unless it is told to answer null, as the system does.

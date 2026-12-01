@@ -24,12 +24,12 @@
 #include <optional>
 #include <vector>
 
+#include "hylix/base/typed_index.h"
 #include "hylix/constraint/bounds.h"
 #include "hylix/constraint/comparison.h"
 #include "hylix/expression/arithmetic.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/model/model.h"
 #include "hylix/model/objective_sense.h"
 #include "hylix/model/variable_spec.h"

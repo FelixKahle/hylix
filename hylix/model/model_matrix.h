@@ -19,9 +19,9 @@
 #include <string_view>
 #include <vector>
 
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/entry.h"
 #include "hylix/model/model.h"
 #include "hylix/model/row_buffer.h"

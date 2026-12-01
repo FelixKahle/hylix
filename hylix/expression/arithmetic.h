@@ -35,6 +35,8 @@
 
 #include "absl/log/check.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/literal.h"
@@ -42,8 +44,6 @@
 #include "hylix/expression/operands.h"
 #include "hylix/expression/term.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

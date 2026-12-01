@@ -9,8 +9,8 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
 #include "hylix/collection/position_iterator.h"
-#include "hylix/foundation/attributes.h"
 
 namespace hylix
 {

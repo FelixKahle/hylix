@@ -9,7 +9,7 @@
 
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/typed_index.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/matrix/entry.h"
 #include "hylix/matrix/repeated_index.h"
 

@@ -52,7 +52,7 @@ ctest --preset clang-debug -R hylix_example
 ```
 
 Each test binary is one file, `hylix/<path>_test.cc`, built as the target of its path,
-`hylix_foundation_attributes_test`.
+`hylix_base_attributes_test`.
 
 Then lint what changed, and run the source checks:
 
@@ -131,7 +131,7 @@ And, among the rest:
   `uv run python -m tools.new_header_guard hylix/<path>.h`.
 - **Every public item has a `///` comment:** the guarantee in one sentence, the cost where a caller cares,
   then `@tparam`, `@param`, `@return`, `@pre`. A `//` comment says why, never what.
-- **Every attribute is a macro of `hylix/foundation/attributes.h`.** Code never spells a compiler extension.
+- **Every attribute is a macro of `hylix/base/attributes.h`.** Code never spells a compiler extension.
 - **A type that prints has `AbslStringify`,** and a `std::formatter` and an `operator<<` that delegate to it;
   all three are `HYLIX_NOINLINE`.
 
@@ -140,7 +140,7 @@ And, among the rest:
 - **A `.cc` file exists only where its code calls HiGHS.** Everything else is in a header. Only a compiled
   file, or a file under `hylix/backend/`, includes a header of HiGHS; no file includes one of HiGHS's
   `parallel/` folder.
-- **The folders are the layers,** and a header includes only headers of layers below it: `foundation`,
+- **The folders are the layers,** and a header includes only headers of layers below it: `base`,
   `expression`, `constraint`, `collection`, `matrix`, `solve`, `model`; `backend` is private, and `testing` is
   for tests alone.
 - **A new header** goes into one of the two file sets of `CMakeLists.txt`, in the order of its layer:

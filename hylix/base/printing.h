@@ -15,8 +15,8 @@
 ///
 /// The file uses `attributes.h` of the library, and Abseil's checks. Every type that prints or hashes uses it.
 
-#ifndef HYLIX_FOUNDATION_PRINTING_H_713013ED_538B_4A6A_8229_B5B17617A272
-#define HYLIX_FOUNDATION_PRINTING_H_713013ED_538B_4A6A_8229_B5B17617A272
+#ifndef HYLIX_BASE_PRINTING_H_713013ED_538B_4A6A_8229_B5B17617A272
+#define HYLIX_BASE_PRINTING_H_713013ED_538B_4A6A_8229_B5B17617A272
 
 #include <array>
 #include <charconv>
@@ -30,7 +30,7 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 
 namespace hylix
 {
@@ -146,4 +146,4 @@ namespace hylix
     }
 } // namespace hylix
 
-#endif // HYLIX_FOUNDATION_PRINTING_H_713013ED_538B_4A6A_8229_B5B17617A272
+#endif // HYLIX_BASE_PRINTING_H_713013ED_538B_4A6A_8229_B5B17617A272

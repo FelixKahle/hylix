@@ -17,7 +17,7 @@
 ///
 /// The file uses `handle.h`, `extents.h`, `key_pattern.h`, `keyed_readers.h`, `held_predicate.h` and
 /// `position_iterator.h` of the collections, `id_block.h`, `typed_index.h`, `number.h` and `attributes.h` of the
-/// foundation, `weighted_sum.h`, `linear_expression.h` and `variable.h` of the expressions, Abseil's hash table and
+/// base, `weighted_sum.h`, `linear_expression.h` and `variable.h` of the expressions, Abseil's hash table and
 /// hashing, and its checks. `collections.h` names its aliases, and the model's `add_variables`, `add_binaries` and
 /// `add_constraints_by_key` give one.
 
@@ -41,6 +41,10 @@
 #include "absl/hash/hash.h"
 #include "absl/log/check.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/id_block.h"
+#include "hylix/base/number.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/handle.h"
 #include "hylix/collection/held_predicate.h"
@@ -50,10 +54,6 @@
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/weighted_sum.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

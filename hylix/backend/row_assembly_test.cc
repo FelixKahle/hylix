@@ -9,7 +9,7 @@
 #include "gtest/gtest.h"
 
 #include "hylix/backend/row_assembly.h"
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/matrix/positions.h"
 
 namespace hylix

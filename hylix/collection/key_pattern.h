@@ -12,7 +12,7 @@
 /// pattern is compared with an integer element by value, whatever the signs of their types, so that a `std::size_t`
 /// loop variable selects in `int` keys.
 ///
-/// The file uses `extents.h` of the collections for `All`, and `number.h` of the foundation. `keyed.h` uses it.
+/// The file uses `extents.h` of the collections for `All`, and `number.h` of the base. `keyed.h` uses it.
 
 #ifndef HYLIX_COLLECTION_KEY_PATTERN_H_00E2BC13_48F2_43E4_8525_33BA665F5787
 #define HYLIX_COLLECTION_KEY_PATTERN_H_00E2BC13_48F2_43E4_8525_33BA665F5787
@@ -23,8 +23,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "hylix/base/number.h"
 #include "hylix/collection/extents.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

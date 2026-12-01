@@ -19,7 +19,7 @@
 /// matrix: HiGHS's own arrays lent row-wise or column-wise, ids translated to positions and back, rows and columns
 /// added in bulk from compressed arrays, entries altered, and a model made from arrays.
 ///
-/// The file uses the collections, the constraints, the expressions, the matrix and the foundation of the library,
+/// The file uses the collections, the constraints, the expressions, the matrix and the base of the library,
 /// and of the model `variable_spec.h`, `objective_sense.h`, `row_buffer.h`, `live_handles.h`, `block_names.h`,
 /// `projections.h`, `indicator_refusal.h` and `file_error.h`, of the expressions `expression_text.h`, and of solving
 /// the outcomes, the settings, `assignment.h`, `basis.h`, `ray.h`, `ranging.h`, `iis.h`, `point_assessment.h`,
@@ -48,6 +48,9 @@
 #include <type_traits>
 #include <vector>
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/id_block.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/collections.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/handle.h"
@@ -58,9 +61,6 @@
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/columnwise_matrix.h"
 #include "hylix/matrix/compressed_matrix.h"
 #include "hylix/matrix/entry.h"

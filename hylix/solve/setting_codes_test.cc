@@ -11,7 +11,7 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/printing.h"
+#include "hylix/base/printing.h"
 #include "hylix/solve/setting_codes.h"
 
 namespace hylix
