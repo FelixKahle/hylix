@@ -28,7 +28,7 @@
 #include "hylix/expression/weighted_sum.h"
 #include "hylix/foundation/attributes.h"
 #include "hylix/foundation/id_block.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/terms_of.h"
 

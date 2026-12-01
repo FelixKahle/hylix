@@ -81,9 +81,9 @@
 #include "hylix/expression/variable.h"            // IWYU pragma: export
 #include "hylix/expression/weighted_sum.h"        // IWYU pragma: export
 #include "hylix/foundation/id_block.h"            // IWYU pragma: export
-#include "hylix/foundation/ids.h"                 // IWYU pragma: export
 #include "hylix/foundation/number.h"              // IWYU pragma: export
 #include "hylix/foundation/printing.h"            // IWYU pragma: export
+#include "hylix/foundation/typed_index.h"         // IWYU pragma: export
 #include "hylix/highs_version.h"                  // IWYU pragma: export
 #include "hylix/matrix/columnwise_matrix.h"       // IWYU pragma: export
 #include "hylix/matrix/compressed_matrix.h"       // IWYU pragma: export

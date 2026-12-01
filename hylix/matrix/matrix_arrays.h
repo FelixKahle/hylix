@@ -23,7 +23,7 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/positions.h"
 #include "hylix/matrix/vector_entries.h"
 

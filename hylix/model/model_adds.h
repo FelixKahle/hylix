@@ -36,7 +36,7 @@
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/expression/variable.h"
 #include "hylix/foundation/id_block.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/model/block_names.h"
 #include "hylix/model/model.h"
 #include "hylix/model/projections.h"

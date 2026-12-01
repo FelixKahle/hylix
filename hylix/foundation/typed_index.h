@@ -25,8 +25,8 @@
 /// The file uses `printing.h` and `attributes.h` of the library, and Abseil's printing and hashing. Every header
 /// that names a variable or a constraint by its id uses it. A reader starts at `TypedId`.
 
-#ifndef HYLIX_FOUNDATION_IDS_H_9F13BA02_A5C1_445C_847D_18281D3AA291
-#define HYLIX_FOUNDATION_IDS_H_9F13BA02_A5C1_445C_847D_18281D3AA291
+#ifndef HYLIX_FOUNDATION_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
+#define HYLIX_FOUNDATION_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291
 
 #include <compare>
 #include <concepts>
@@ -254,4 +254,4 @@ namespace hylix
     static_assert(std::formattable<VariableId, char> && std::formattable<ConstraintId, char>);
 } // namespace hylix
 
-#endif // HYLIX_FOUNDATION_IDS_H_9F13BA02_A5C1_445C_847D_18281D3AA291
+#endif // HYLIX_FOUNDATION_TYPED_INDEX_H_9F13BA02_A5C1_445C_847D_18281D3AA291

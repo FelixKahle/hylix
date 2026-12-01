@@ -21,7 +21,7 @@
 #include "hylix/collection/keyed.h"
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

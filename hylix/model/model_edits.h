@@ -27,7 +27,7 @@
 #include "hylix/constraint/bounds.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/model/model.h"
 #include "hylix/model/objective_sense.h"
 #include "hylix/model/row_buffer.h"

@@ -35,7 +35,7 @@
 #include "highs/util/HighsInt.h"
 
 #include "hylix/backend/backend.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/positions.h"
 #include "hylix/model/file_error.h"
 #include "hylix/model/model.h"

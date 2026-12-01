@@ -42,7 +42,7 @@
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/model/model.h"
 #include "hylix/model/objective_sense.h"
 #include "hylix/model/variable_spec.h"

@@ -18,7 +18,7 @@
 #include "gtest/gtest.h"
 
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/solve/iis.h"
 
 namespace hylix
