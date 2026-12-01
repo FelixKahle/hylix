@@ -145,7 +145,8 @@ library's tests of HiGHS's behaviour are run against that version, not against y
 `hylix::linked_highs_version()` gives the version of the HiGHS the library was built with, a `HighsVersion` of
 three numbers, `major`, `minor` and `patch`. Versions compare as versions do, the major number first, so a
 program can refuse to run with one older than it was written for:
-`if (hylix::linked_highs_version() < hylix::HighsVersion{.major = 1, .minor = 16, .patch = 0})`.
+`if (hylix::linked_highs_version() < hylix::HighsVersion{.major = 1, .minor = 16, .patch = 0})`. A version
+prints as `1.16.0`, through `absl::StrCat`, `std::format` and `<<`, and hashes, so it can be a key of a table.
 
 ## The options
 

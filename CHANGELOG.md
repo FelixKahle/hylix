@@ -10,6 +10,8 @@ The first version: a typed C++23 library for linear and mixed-integer programs, 
 
 - One target, `hylix::hylix`, and one header, `hylix/hylix.h`. No header of HiGHS reaches a user, and the
   build compiles every installed header alone to prove it.
+- `linked_highs_version()`, the version of the HiGHS the library holds, a `HighsVersion` that compares as a
+  version does, prints as `1.16.0` and hashes.
 - Added to a project by `add_subdirectory` or `FetchContent`, or found after an install by
   `find_package(hylix 0.1 CONFIG)`; an install carries Abseil and HiGHS beside it.
 - Abseil, HiGHS and GoogleTest fetched by CMake at pinned versions, checked by hash, and built with the
