@@ -24,8 +24,8 @@
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/term_sink.h"
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
 #include "hylix/foundation/printing.h"
+#include "hylix/foundation/typed_index.h"
 
 namespace hylix::testing
 {

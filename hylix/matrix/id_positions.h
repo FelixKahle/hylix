@@ -26,7 +26,7 @@
 #include "absl/strings/str_cat.h"
 
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/positions.h"
 
 namespace hylix

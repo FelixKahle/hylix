@@ -31,7 +31,7 @@
 #include "absl/log/check.h"
 
 #include "hylix/collection/position_iterator.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

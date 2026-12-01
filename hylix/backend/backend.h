@@ -55,7 +55,7 @@
 #include "hylix/backend/row_assembly.h"
 #include "hylix/constraint/bounds.h"
 #include "hylix/foundation/id_block.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/columnwise_matrix.h"
 #include "hylix/matrix/compressed_matrix.h"
 #include "hylix/matrix/entry.h"

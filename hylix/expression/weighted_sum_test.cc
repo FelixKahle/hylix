@@ -16,8 +16,8 @@
 #include "hylix/expression/variable.h"
 #include "hylix/expression/weighted_sum.h"
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
 #include "hylix/foundation/number.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/terms_of.h"
 

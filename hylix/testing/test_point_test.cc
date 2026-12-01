@@ -6,7 +6,7 @@
 #include "hylix/expression/evaluation.h"
 #include "hylix/expression/variable.h"
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/test_point.h"
 
 namespace hylix::testing

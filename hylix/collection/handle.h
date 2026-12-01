@@ -18,7 +18,7 @@
 #include <type_traits>
 #include <utility>
 
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

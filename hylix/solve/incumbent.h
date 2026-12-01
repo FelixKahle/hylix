@@ -34,7 +34,7 @@
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/solve/assignment.h"
 #include "hylix/solve/run_positions.h"
 #include "hylix/solve/solution.h"

@@ -14,7 +14,7 @@
 #include "hylix/expression/evaluation.h"
 #include "hylix/expression/variable.h"
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/truth_table.h"
 
 namespace hylix::testing

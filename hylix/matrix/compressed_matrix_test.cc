@@ -20,7 +20,7 @@
 #include "gtest/gtest.h"
 
 #include "hylix/foundation/attributes.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/compressed_matrix.h"
 #include "hylix/matrix/entry.h"
 

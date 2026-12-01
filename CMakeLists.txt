@@ -99,7 +99,7 @@ target_sources(hylix
             hylix/hylix.h
             hylix/foundation/printing.h
             hylix/foundation/number.h
-            hylix/foundation/ids.h
+            hylix/foundation/typed_index.h
             hylix/foundation/id_block.h
             hylix/expression/linear_expression.h
             hylix/expression/variable.h
@@ -312,7 +312,7 @@ if(HYLIX_BUILD_TESTS)
     hylix_add_test(hylix/foundation/comparison_rewrite_test.cc)
     hylix_add_test(hylix/foundation/printing_test.cc)
     hylix_add_test(hylix/foundation/number_test.cc)
-    hylix_add_test(hylix/foundation/ids_test.cc)
+    hylix_add_test(hylix/foundation/typed_index_test.cc)
     hylix_add_test(hylix/foundation/id_block_test.cc)
     hylix_add_test(hylix/testing/terms_of_test.cc)
     # One test asks the system for 2^62 bytes and reads that it is refused. AddressSanitizer ends the program on such

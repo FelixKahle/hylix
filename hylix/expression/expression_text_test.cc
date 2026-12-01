@@ -16,8 +16,8 @@
 #include "hylix/expression/expression_text.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
 #include "hylix/foundation/printing.h"
+#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

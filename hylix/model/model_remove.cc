@@ -13,7 +13,7 @@
 #include "hylix/backend/backend.h"
 #include "hylix/backend/model_checks.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/model/model.h"
 
 namespace hylix

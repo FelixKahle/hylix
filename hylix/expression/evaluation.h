@@ -22,7 +22,7 @@
 
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

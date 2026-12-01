@@ -19,7 +19,7 @@
 #include "hylix/expression/summation.h"
 #include "hylix/expression/term.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/ids.h"
+#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/terms_of.h"
 
