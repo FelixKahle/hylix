@@ -10,8 +10,8 @@
 /// `is_live`, and so is the text of why an id breaks it, `why_not_live`, which a function that takes an id streams
 /// into the message of its own check.
 ///
-/// The file uses `positions.h`, `ids.h` and `attributes.h` of the library, and Abseil's checks and printing. The
-/// backend's table of positions, the views of the model's matrix and the solutions use it; `hylix.h` names it.
+/// The file uses `positions.h`, `typed_index.h` and `attributes.h` of the library, and Abseil's checks and printing.
+/// The backend's table of positions, the views of the model's matrix and the solutions use it; `hylix.h` names it.
 
 #ifndef HYLIX_MATRIX_ID_POSITIONS_H_931EB1E7_7F05_4110_93B1_E67E08750A4B
 #define HYLIX_MATRIX_ID_POSITIONS_H_931EB1E7_7F05_4110_93B1_E67E08750A4B
@@ -40,7 +40,7 @@ namespace hylix
     ///     id `i`, or -1 where it was removed. The column must stay alive and unchanged while the view is read: an
     ///     element of its kind added or removed, or the model ended, ends the view.
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     class IdPositions
     {
     public:
@@ -70,7 +70,7 @@ namespace hylix
         /// @return `true` where the model gave `id` and did not remove it.
         [[nodiscard]] constexpr bool is_live(const I id) const
         {
-            return id.value() < positions_.size() && positions_[id.value()] >= 0;
+            return !is_none(id) && id.value() < positions_.size() && positions_[id.value()] >= 0;
         }
 
         /// Why `id` is not live, as the end of the message of a failed check: `which was never given; 4 have been`
@@ -80,7 +80,7 @@ namespace hylix
         /// @return The text.
         [[nodiscard]] HYLIX_COLD HYLIX_NOINLINE std::string why_not_live(const I id) const
         {
-            if (id.value() >= positions_.size())
+            if (is_none(id) || id.value() >= positions_.size())
             {
                 return absl::StrCat("which was never given; ", positions_.size(), " have been");
             }

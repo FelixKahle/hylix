@@ -10,7 +10,7 @@
 /// or by its position, as entries by row, `Entry<Row>`.
 ///
 /// The file uses `matrix_arrays.h`, `id_positions.h`, `vector_entries.h`, `positions.h`, `variable.h`, `id_block.h`
-/// and `ids.h` of the library. The model lends it, and `hylix.h` names it.
+/// and `typed_index.h` of the library. The model lends it, and `hylix.h` names it.
 
 #ifndef HYLIX_MATRIX_COLUMNWISE_MATRIX_H_CB9B236A_9C54_449C_AFE2_BFEB6442C512
 #define HYLIX_MATRIX_COLUMNWISE_MATRIX_H_CB9B236A_9C54_449C_AFE2_BFEB6442C512

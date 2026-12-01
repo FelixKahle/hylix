@@ -174,7 +174,7 @@ namespace hylix
         // `matrix`: the vector alone where `matrix` holds that orientation, `held_as_vectors`; every vector of the
         // other orientation where it holds that one.
         template<typename V, typename P>
-            requires(Id<V> && Id<P>)
+            requires(Index<V> && Index<P>)
         void read_vector(const HighsSparseMatrix& matrix, const bool held_as_vectors, const std::size_t vector_count,
                          const std::size_t other_count, const V vector, std::vector<Entry<P>>& entries)
         {
@@ -208,7 +208,7 @@ namespace hylix
 
         // The largest absolute value of `entries`; 0 where there are none.
         template<typename P>
-            requires(Id<P>)
+            requires(Index<P>)
         double largest_of(const std::vector<Entry<P>>& entries)
         {
             double largest = 0.0;
@@ -221,7 +221,7 @@ namespace hylix
 
         // The ids of `ids` as indices of HiGHS.
         template<typename I>
-            requires(Id<I>)
+            requires(Index<I>)
         std::vector<HighsInt> highs_indices_of(const std::span<const I> ids)
         {
             std::vector<HighsInt> indices;
@@ -235,7 +235,7 @@ namespace hylix
 
         // The starts of `matrix` as HiGHS's `passModel` takes them: one per vector, as indices of HiGHS.
         template<typename I>
-            requires(Id<I>)
+            requires(Index<I>)
         std::vector<HighsInt> highs_starts_of(const CompressedMatrix<I>& matrix)
         {
             const std::span<const std::size_t> starts = matrix.starts();
@@ -641,7 +641,7 @@ namespace hylix
     }
 
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     void Backend::fill_removal_mask(const PositionTable<I, P>& table, const std::span<const I> ids)
     {
         removal_mask_.assign(table.live_count(), 0);

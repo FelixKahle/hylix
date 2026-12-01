@@ -12,7 +12,7 @@
 /// The positions are kept as 32-bit numbers, as HiGHS keeps its indices; the conversion to and from `std::size_t`
 /// is made in this class alone, with its bound beside it.
 ///
-/// The file uses `ids.h`, `id_block.h` and `id_positions.h` of the library, whose lookup it reads through,
+/// The file uses `typed_index.h`, `id_block.h` and `id_positions.h` of the library, whose lookup it reads through,
 /// `attributes.h`, and Abseil's checks. The backend of the model holds one table for its variables and one for its
 /// constraints.
 
@@ -48,7 +48,7 @@ namespace hylix
     /// @invariant The ids at the positions are the live ids, each once, in the order of their positions, and the
     ///     position of each of them is where it stands among them.
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     class PositionTable
     {
     public:

@@ -109,7 +109,7 @@ namespace hylix
             EXPECT_TRUE(block.contains(VariableId{6}));
             EXPECT_FALSE(block.contains(VariableId{7}));
             EXPECT_FALSE(block.contains(VariableId{0}));
-            EXPECT_FALSE(block.contains(VariableId{std::numeric_limits<std::size_t>::max()}));
+            EXPECT_FALSE(block.contains(VariableId{std::numeric_limits<std::size_t>::max() - 1}));
 
             const IdBlock<VariableId> empty(VariableId{4}, 0);
             EXPECT_FALSE(empty.contains(VariableId{4}));
@@ -122,7 +122,7 @@ namespace hylix
 
             EXPECT_THAT(block, ElementsAre(VariableId{kLargest - 2}, VariableId{kLargest - 1}));
             EXPECT_TRUE(block.contains(VariableId{kLargest - 1}));
-            EXPECT_FALSE(block.contains(VariableId{kLargest}));
+            EXPECT_FALSE(block.contains(VariableId{}));
             EXPECT_EQ(std::ranges::distance(block.begin(), block.end()), 2);
         }
 
@@ -162,8 +162,8 @@ namespace hylix
         TEST(IdBlockTest, ADefaultIteratorEqualsAnother)
         {
             EXPECT_EQ(IdBlockIterator<VariableId>(), IdBlockIterator<VariableId>());
-            // It stands at the default id, which names nothing.
-            EXPECT_EQ(*IdBlockIterator<VariableId>(), VariableId{});
+            // It stands at the value 0.
+            EXPECT_EQ(*IdBlockIterator<VariableId>(), VariableId{0});
         }
 
         TEST(IdBlockTest, TheStandardAlgorithmsTakeABlock)
@@ -210,12 +210,18 @@ namespace hylix
             EXPECT_DEATH(static_cast<void>(block[0]), "called `IdBlock::operator\\[\\]` with position 0, .*size 0");
         }
 
+        TEST(IdBlockDeathTest, ABlockOfIdsFromTheIdThatNamesNothingEndsTheProgram)
+        {
+            EXPECT_DEATH(static_cast<void>(IdBlock<VariableId>(VariableId{}, 2)),
+                         "called `IdBlock::IdBlock` with no variable and size 2, which has no first id");
+        }
+
         TEST(IdBlockDeathTest, TheFrontOfAnEmptyBlockEndsTheProgram)
         {
             const IdBlock<VariableId> block(VariableId{4}, 0);
 
             EXPECT_DEATH(static_cast<void>(block.front()),
-                         "called `IdBlock::front` on an empty block, which starts at the value 4");
+                         "called `IdBlock::front` on an empty block, which starts at variable 4");
         }
 
         TEST(IdBlockDeathTest, TheBackOfAnEmptyBlockEndsTheProgram)
@@ -223,7 +229,7 @@ namespace hylix
             const IdBlock<ConstraintId> block(ConstraintId{0}, 0);
 
             EXPECT_DEATH(static_cast<void>(block.back()),
-                         "called `IdBlock::back` on an empty block, which starts at the value 0");
+                         "called `IdBlock::back` on an empty block, which starts at constraint 0");
         }
 
         TEST(IdBlockDeathTest, ABlockThatRunsPastTheLargestValueEndsTheProgram)
@@ -238,11 +244,11 @@ namespace hylix
         TEST(IdBlockDeathTest, ADistanceADifferenceTypeDoesNotHoldEndsTheProgram)
         {
             const IdBlockIterator<VariableId> low(VariableId{0});
-            const IdBlockIterator<VariableId> high(VariableId{std::numeric_limits<std::size_t>::max()});
+            const IdBlockIterator<VariableId> high(VariableId{std::numeric_limits<std::size_t>::max() - 1});
 
             EXPECT_DEATH(static_cast<void>(high - low),
                          absl::StrCat("called `IdBlockIterator::operator-` with iterators at the values ",
-                                      std::numeric_limits<std::size_t>::max(), " and 0"));
+                                      std::numeric_limits<std::size_t>::max() - 1, " and 0"));
         }
 
 #endif // HYLIX_ASSERTIONS_ON

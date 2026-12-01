@@ -13,8 +13,8 @@
 /// build, with the end, the case and a sentence that gives the offending values. Each prints through
 /// `AbslStringify`, `std::formatter` and `operator<<`; the refusal hashes by its members.
 ///
-/// The file uses `ids.h`, `printing.h` and `attributes.h` of the library, and Abseil's printing and hashing. The model
-/// uses it; `hylix.h` names it.
+/// The file uses `typed_index.h`, `printing.h` and `attributes.h` of the library, and Abseil's printing and hashing.
+/// The model uses it; `hylix.h` names it.
 
 #ifndef HYLIX_MODEL_INDICATOR_REFUSAL_H_AB0712C0_2120_494C_840C_83F137F29BA5
 #define HYLIX_MODEL_INDICATOR_REFUSAL_H_AB0712C0_2120_494C_840C_83F137F29BA5

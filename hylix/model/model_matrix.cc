@@ -71,7 +71,7 @@ namespace hylix
 
         // The place of the first of `indices` that is not below `count`; absent where there is none.
         template<typename I>
-            requires(Id<I>)
+            requires(Index<I>)
         std::optional<std::size_t> first_index_past(const std::span<const I> indices, const std::size_t count)
         {
             return first_where(indices, [count](const I index)

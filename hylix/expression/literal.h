@@ -10,8 +10,8 @@
 /// variable or its negation: as an expression a plain literal is its variable and a negated one is
 /// `1 - variable`.
 ///
-/// The file uses `variable.h`, `ids.h`, `printing.h`, `attributes.h`, `term_sink.h` and `linear_expression.h` of
-/// the library, and Abseil's printing. The logic helpers and the model's binaries use it.
+/// The file uses `variable.h`, `typed_index.h`, `printing.h`, `attributes.h`, `term_sink.h` and `linear_expression.h`
+/// of the library, and Abseil's printing. The logic helpers and the model's binaries use it.
 
 #ifndef HYLIX_EXPRESSION_LITERAL_H_E9D498CF_9675_4BD7_AD01_BB5CB1191129
 #define HYLIX_EXPRESSION_LITERAL_H_E9D498CF_9675_4BD7_AD01_BB5CB1191129

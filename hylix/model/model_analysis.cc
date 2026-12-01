@@ -249,7 +249,7 @@ namespace hylix
         // one per live element of `table`. An element none of whose bounds is part of the subsystem, which HiGHS marks
         // free, is no member.
         template<typename H, typename P>
-            requires(ElementHandle<H> && Id<P>)
+            requires(ElementHandle<H> && Index<P>)
         std::vector<IisMember<H>> members_of(const PositionTable<IdOf<H>, P>& table,
                                              const std::vector<HighsInt>& indices, const std::vector<HighsInt>& bounds)
         {

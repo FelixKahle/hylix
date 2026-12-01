@@ -27,8 +27,8 @@
 /// This header includes HiGHS, so only a compiled file includes it: the model's, and the test library's. It uses
 /// `position_table.h`, `row_assembly.h` and `thread_stage.h` of the backend, `row_buffer.h`, `variable_spec.h`,
 /// `objective_sense.h`, `positions.h`, `entry.h`, `compressed_matrix.h`, `rowwise_matrix.h`, `columnwise_matrix.h`,
-/// `id_block.h`, `ids.h`, `bounds.h`, `events.h`, `incumbent.h` and `stop_conditions.h` of the library, and HiGHS's
-/// `Highs.h`, `HConst.h`, `HighsCallback.h` and `HighsModel.h`.
+/// `id_block.h`, `typed_index.h`, `bounds.h`, `events.h`, `incumbent.h` and `stop_conditions.h` of the library, and
+/// HiGHS's `Highs.h`, `HConst.h`, `HighsCallback.h` and `HighsModel.h`.
 
 #ifndef HYLIX_BACKEND_BACKEND_H_C5700306_9A41_49C7_B985_4E2078665EE5
 #define HYLIX_BACKEND_BACKEND_H_C5700306_9A41_49C7_B985_4E2078665EE5
@@ -579,7 +579,7 @@ namespace hylix
         /// @param table The table of the ids' kind.
         /// @param ids The ids removed, each live and named once.
         template<typename I, typename P>
-            requires(Id<I> && Id<P>)
+            requires(Index<I> && Index<P>)
         void fill_removal_mask(const PositionTable<I, P>& table, std::span<const I> ids);
 
         /// Reads the entries of the column at `column` into `entries`, by row, as `read_row`.

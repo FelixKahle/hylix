@@ -511,7 +511,7 @@ namespace hylix
 
         // The sentence of the refusal of the name `name` of `element` in the file `path`, for `reason`.
         template<typename I>
-            requires(Id<I>)
+            requires(Index<I>)
         std::string name_refusal(const std::string_view name, const I element, const std::filesystem::path& path,
                                  const std::string_view reason)
         {

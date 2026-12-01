@@ -5,6 +5,7 @@
 #include <compare>
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <format>
 #include <functional>
 #include <limits>
@@ -21,6 +22,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
+#include "hylix/foundation/attributes.h"
 #include "hylix/foundation/typed_index.h"
 
 namespace hylix
@@ -52,26 +54,27 @@ namespace hylix
         static_assert(Interchangeable<VariableId, VariableId>);
         static_assert(!std::same_as<VariableId, ConstraintId>);
 
-        static_assert(Id<VariableId>);
-        static_assert(Id<ConstraintId>);
-        static_assert(!Id<std::size_t>);
-        static_assert(!Id<int>);
-        static_assert(!Id<double>);
+        static_assert(Index<VariableId>);
+        static_assert(Index<ConstraintId>);
+        static_assert(!Index<std::size_t>);
+        static_assert(!Index<int>);
+        static_assert(!Index<double>);
 
     } // namespace
 
     // A space defined as the library defines its own.
-    HYLIX_DEFINE_INDEX_SPACE(CrateSpace, CrateId, "crate");
+    HYLIX_DEFINE_INDEX_SPACE(CrateSpace, CrateId, "crate", std::size_t, SentinelAtMax);
 
     namespace
     {
 
-        static_assert(IndexSpace<CrateSpace> && Id<CrateId>);
-        static_assert(std::same_as<CrateId, TypedId<CrateSpace>> && CrateSpace::kName == "crate");
+        static_assert(IndexSpace<CrateSpace> && Index<CrateId>);
+        static_assert(std::same_as<CrateId, TypedIndex<CrateSpace, std::size_t, SentinelAtMax>> &&
+                      CrateSpace::kName == "crate");
         static_assert(!std::same_as<CrateId, VariableId> && !std::same_as<CrateId, ConstraintId>);
         static_assert(!Interchangeable<CrateId, VariableId> && !Interchangeable<ConstraintId, CrateId>);
 
-        TEST(IdsTest, AnIdOfASpaceTheMacroDefinesPrintsWithItsWord)
+        TEST(TypedIndexTest, AnIdOfASpaceTheMacroDefinesPrintsWithItsWord)
         {
             std::ostringstream stream;
             stream << CrateId{4};
@@ -116,18 +119,18 @@ namespace hylix
         static_assert(!IndexSpace<int>);
 
         // A space of the caller's own is an id like the library's, and prints with its name.
-        static_assert(Id<TypedId<NamedSpace>>);
+        static_assert(Index<TypedIndex<NamedSpace, std::size_t, SentinelAtMax>>);
 
-        TEST(IdsTest, AnIdOfAnySpacePrintsWithTheNameOfItsSpace)
+        TEST(TypedIndexTest, AnIdOfAnySpacePrintsWithTheNameOfItsSpace)
         {
-            EXPECT_EQ(absl::StrCat(TypedId<NamedSpace>{2}), "named 2");
-            EXPECT_EQ(absl::StrCat(TypedId<NamedSpace>{}), "no named");
-            EXPECT_EQ(std::format("{}", TypedId<NamedSpace>{2}), "named 2");
+            EXPECT_EQ(absl::StrCat(TypedIndex<NamedSpace, std::size_t, SentinelAtMax>{2}), "named 2");
+            EXPECT_EQ(absl::StrCat(TypedIndex<NamedSpace, std::size_t, SentinelAtMax>{}), "no named");
+            EXPECT_EQ(std::format("{}", TypedIndex<NamedSpace, std::size_t, SentinelAtMax>{2}), "named 2");
         }
 
     } // namespace
 
-    // The types below each break one clause of `Id` and keep every other, so that each clause is held by a
+    // The types below each break one clause of `Index` and keep every other, so that each clause is held by a
     // case of its own. Their members are declared and not defined: only the concept asks for them. They stand
     // outside the anonymous namespace, where a member that is declared and never used is no warning.
 
@@ -135,6 +138,7 @@ namespace hylix
     class ImplicitlyMade
     {
     public:
+        using Value = std::size_t;
         ImplicitlyMade() = default;
         ImplicitlyMade(std::size_t value); // NOLINT(google-explicit-constructor): the clause this case breaks.
         [[nodiscard]] std::size_t value() const;
@@ -149,6 +153,7 @@ namespace hylix
     class ImplicitlyRead
     {
     public:
+        using Value = std::size_t;
         ImplicitlyRead() = default;
         explicit ImplicitlyRead(std::size_t value);
         operator std::size_t() const; // NOLINT(google-explicit-constructor): the clause this case breaks.
@@ -164,6 +169,7 @@ namespace hylix
     class ValueOfInt
     {
     public:
+        using Value = std::size_t;
         ValueOfInt() = default;
         explicit ValueOfInt(std::size_t value);
         [[nodiscard]] int value() const;
@@ -178,6 +184,7 @@ namespace hylix
     class Unordered
     {
     public:
+        using Value = std::size_t;
         Unordered() = default;
         explicit Unordered(std::size_t value);
         [[nodiscard]] std::size_t value() const;
@@ -191,6 +198,7 @@ namespace hylix
     class WeaklyOrdered
     {
     public:
+        using Value = std::size_t;
         WeaklyOrdered() = default;
         explicit WeaklyOrdered(std::size_t value);
         [[nodiscard]] std::size_t value() const;
@@ -205,6 +213,7 @@ namespace hylix
     class WithoutDefault
     {
     public:
+        using Value = std::size_t;
         explicit WithoutDefault(std::size_t value);
         [[nodiscard]] std::size_t value() const;
         friend bool operator==(WithoutDefault, WithoutDefault) = default;
@@ -219,6 +228,7 @@ namespace hylix
     class MadeFromInt
     {
     public:
+        using Value = std::size_t;
         MadeFromInt() = default;
         explicit MadeFromInt(int value);
         [[nodiscard]] std::size_t value() const;
@@ -232,13 +242,14 @@ namespace hylix
     namespace
     {
 
-        static_assert(!Id<ImplicitlyMade>);
-        static_assert(!Id<ImplicitlyRead>);
-        static_assert(!Id<ValueOfInt>);
-        static_assert(!Id<Unordered>);
-        static_assert(!Id<WeaklyOrdered>);
-        static_assert(!Id<WithoutDefault>);
-        static_assert(!Id<MadeFromInt>);
+        static_assert(!Index<ImplicitlyMade>);
+        static_assert(!Index<ImplicitlyRead>);
+        static_assert(!Index<ValueOfInt>);
+        static_assert(!Index<Unordered>);
+        static_assert(!Index<WeaklyOrdered>);
+        // A default value is no clause of an index; it is one of an index that can name nothing.
+        static_assert(Index<WithoutDefault> && !NullableIndex<WithoutDefault>);
+        static_assert(!Index<MadeFromInt>);
         // The case is narrower than a missing constructor: the parentheses make one.
         static_assert(std::constructible_from<MadeFromInt, std::size_t>);
         // The weak case has every comparison; it lacks only the strong order.
@@ -253,9 +264,9 @@ namespace hylix
 
         static_assert(VariableId{3}.value() == 3);
         static_assert(ConstraintId{5}.value() == 5);
-        // A default-made id names nothing: it holds the largest value, which no model gives.
-        static_assert(VariableId{}.value() == std::numeric_limits<std::size_t>::max());
-        static_assert(ConstraintId{}.value() == std::numeric_limits<std::size_t>::max());
+        // A default-made id names nothing, and one made from a value names its element.
+        static_assert(VariableId{}.is_none() && ConstraintId{}.is_none());
+        static_assert(!VariableId{0}.is_none() && !ConstraintId{0}.is_none());
 
         // Whether `left == right` is an expression. It is asked through a concept, since outside a template a
         // requirement that cannot be met is an error and not an answer.
@@ -279,7 +290,7 @@ namespace hylix
         static_assert(std::same_as<decltype(VariableId{1} <=> VariableId{2}), std::strong_ordering>);
         static_assert(std::same_as<decltype(ConstraintId{1} <=> ConstraintId{2}), std::strong_ordering>);
 
-        TEST(IdsTest, IdsCompareAndOrderByTheirValues)
+        TEST(TypedIndexTest, IdsCompareAndOrderByTheirValues)
         {
             EXPECT_EQ(VariableId{4}, VariableId{4});
             EXPECT_NE(VariableId{4}, VariableId{5});
@@ -289,7 +300,7 @@ namespace hylix
             EXPECT_EQ(ConstraintId{6} <=> ConstraintId{7}, std::strong_ordering::less);
         }
 
-        TEST(IdsTest, ADefaultIdEqualsAnotherAndDiffersFromTheFirst)
+        TEST(TypedIndexTest, ADefaultIdEqualsAnotherAndDiffersFromTheFirst)
         {
             EXPECT_EQ(VariableId{}, VariableId{});
             EXPECT_NE(VariableId{}, VariableId{0});
@@ -299,9 +310,9 @@ namespace hylix
             EXPECT_GT(VariableId{}, VariableId{4'096});
         }
 
-        TEST(IdsTest, AnIdGivesBackTheValueItWasMadeFrom)
+        TEST(TypedIndexTest, AnIdGivesBackTheValueItWasMadeFrom)
         {
-            const std::array<std::size_t, 4> values = {0, 1, 4'096, std::numeric_limits<std::size_t>::max()};
+            const std::array<std::size_t, 4> values = {0, 1, 4'096, std::numeric_limits<std::size_t>::max() - 1};
 
             for (const std::size_t value : values)
             {
@@ -334,7 +345,7 @@ namespace hylix
 
         // A case of the typed test of the text of an id.
         template<typename Case>
-        concept TextCase = Id<typename Case::Type> && requires {
+        concept TextCase = Index<typename Case::Type> && requires {
             { Case::kValue } -> std::convertible_to<std::size_t>;
             { Case::kText } -> std::convertible_to<std::string_view>;
             { Case::kTextRightOfFourteen } -> std::convertible_to<std::string_view>;
@@ -407,7 +418,7 @@ namespace hylix
             EXPECT_EQ(stream.str(), TypeParam::kNoneText);
         }
 
-        TEST(IdsTest, StdFormatPrintsARangeOfIds)
+        TEST(TypedIndexTest, StdFormatPrintsARangeOfIds)
         {
             const std::vector<VariableId> variables = {VariableId{0}, VariableId{2}};
             const std::vector<ConstraintId> constraints = {ConstraintId{7}};
@@ -416,7 +427,7 @@ namespace hylix
             EXPECT_EQ(std::format("{}", constraints), "[constraint 7]");
         }
 
-        TEST(IdsTest, EqualIdsHashAlike)
+        TEST(TypedIndexTest, EqualIdsHashAlike)
         {
             EXPECT_EQ(absl::Hash<VariableId>{}(VariableId{5}), absl::Hash<VariableId>{}(VariableId{5}));
             EXPECT_NE(absl::Hash<VariableId>{}(VariableId{5}), absl::Hash<VariableId>{}(VariableId{6}));
@@ -424,13 +435,13 @@ namespace hylix
             EXPECT_NE(absl::Hash<ConstraintId>{}(ConstraintId{9}), absl::Hash<ConstraintId>{}(ConstraintId{10}));
         }
 
-        TEST(IdsTest, StdHashHashesAsTheHookDoes)
+        TEST(TypedIndexTest, StdHashHashesAsTheHookDoes)
         {
             EXPECT_EQ(std::hash<VariableId>{}(VariableId{5}), absl::Hash<VariableId>{}(VariableId{5}));
             EXPECT_EQ(std::hash<ConstraintId>{}(ConstraintId{5}), absl::Hash<ConstraintId>{}(ConstraintId{5}));
         }
 
-        TEST(IdsTest, AnIdIsAKeyOfAStandardMap)
+        TEST(TypedIndexTest, AnIdIsAKeyOfAStandardMap)
         {
             std::unordered_map<VariableId, int> by_variable;
             std::unordered_map<ConstraintId, int> by_constraint;
@@ -450,7 +461,7 @@ namespace hylix
                 UnorderedElementsAre(Pair(ConstraintId{0}, 1), Pair(ConstraintId{1}, 1), Pair(ConstraintId{2}, 2)));
         }
 
-        TEST(IdsTest, AnIdIsAKeyOfAnAbseilMap)
+        TEST(TypedIndexTest, AnIdIsAKeyOfAnAbseilMap)
         {
             absl::flat_hash_map<VariableId, int> by_variable;
             absl::flat_hash_map<ConstraintId, int> by_constraint;
@@ -469,6 +480,78 @@ namespace hylix
                 by_constraint,
                 UnorderedElementsAre(Pair(ConstraintId{0}, 1), Pair(ConstraintId{1}, 1), Pair(ConstraintId{2}, 2)));
         }
+
+    } // namespace
+
+    // Spaces held in narrower integers, with a sentinel at 0 and with none, defined as a caller defines its own.
+    HYLIX_DEFINE_INDEX_SPACE(SlotSpace, Slot, "slot", std::uint32_t, SentinelAtMax);
+    HYLIX_DEFINE_INDEX_SPACE(LevelSpace, Level, "level", std::uint8_t, SentinelAt<std::uint8_t{0}>);
+    HYLIX_DEFINE_INDEX_SPACE(CellSpace, Cell, "cell");
+
+    namespace
+    {
+
+        // An index is the size of its integer, and names it as its `Value`.
+        static_assert(sizeof(Slot) == sizeof(std::uint32_t) && std::same_as<Slot::Value, std::uint32_t>);
+        static_assert(sizeof(Level) == sizeof(std::uint8_t) && std::same_as<Level::Value, std::uint8_t>);
+
+        // Where the space keeps a sentinel an index can name nothing; where it keeps none, it has no default value.
+        static_assert(NullableIndex<Slot> && NullableIndex<Level>);
+        static_assert(Index<Cell> && !NullableIndex<Cell> && !std::default_initializable<Cell>);
+
+        // A sentinel is one of its own integer alone, and only an unsigned integer that counts holds an index.
+        static_assert(IndexSentinel<SentinelAt<std::uint8_t{0}>, std::uint8_t>);
+        static_assert(!IndexSentinel<SentinelAt<std::uint8_t{0}>, std::uint32_t>);
+        static_assert(IndexSentinel<SentinelAtMax, std::uint16_t> && IndexSentinel<WithoutSentinel, std::size_t>);
+        static_assert(!IndexInteger<bool> && !IndexInteger<char8_t> && !IndexInteger<int>);
+        static_assert(!IndexInteger<const std::size_t>);
+
+        TEST(TypedIndexTest, TheIndexThatNamesNothingOrdersWhereItsValueFalls)
+        {
+            EXPECT_GT(Slot{}, Slot{std::numeric_limits<std::uint32_t>::max() - 1});
+            EXPECT_LT(Level{}, Level{1});
+            EXPECT_TRUE(Level{}.is_none());
+            EXPECT_FALSE(Level{1}.is_none());
+        }
+
+        TEST(TypedIndexTest, AnIndexOfANarrowIntegerPrintsAsANumber)
+        {
+            EXPECT_EQ(absl::StrCat(Level{65}), "level 65");
+            EXPECT_EQ(absl::StrCat(Level{}), "no level");
+            EXPECT_EQ(std::format("{}", Slot{7}), "slot 7");
+            EXPECT_EQ(std::format("{}", Slot{}), "no slot");
+            EXPECT_EQ(absl::StrCat(Cell{0}), "cell 0");
+        }
+
+        TEST(TypedIndexTest, EveryValueOfASpaceWithoutSentinelNamesAnElement)
+        {
+            const Cell last{std::numeric_limits<std::size_t>::max()};
+
+            EXPECT_EQ(last.value(), std::numeric_limits<std::size_t>::max());
+            EXPECT_EQ(absl::StrCat(last), absl::StrCat("cell ", std::numeric_limits<std::size_t>::max()));
+        }
+
+// A broken precondition is checked only in a build with assertions. In a build without them it is undefined
+// behaviour, so these tests exist in the first alone.
+#if HYLIX_ASSERTIONS_ON
+
+        TEST(TypedIndexDeathTest, AnIndexMadeFromTheValueKeptForNoneEndsTheProgram)
+        {
+            EXPECT_DEATH(static_cast<void>(Slot{std::numeric_limits<std::uint32_t>::max()}),
+                         absl::StrCat("called `TypedIndex::TypedIndex` with ",
+                                      std::numeric_limits<std::uint32_t>::max(), ", the value kept for no slot"));
+            EXPECT_DEATH(static_cast<void>(Level{std::uint8_t{0}}),
+                         "called `TypedIndex::TypedIndex` with 0, the value kept for no level");
+        }
+
+        TEST(TypedIndexDeathTest, TheValueOfTheIndexThatNamesNothingEndsTheProgram)
+        {
+            EXPECT_DEATH(static_cast<void>(VariableId{}.value()),
+                         "called `TypedIndex::value` on the index of no variable");
+            EXPECT_DEATH(static_cast<void>(Level{}.value()), "called `TypedIndex::value` on the index of no level");
+        }
+
+#endif // HYLIX_ASSERTIONS_ON
 
     } // namespace
 } // namespace hylix

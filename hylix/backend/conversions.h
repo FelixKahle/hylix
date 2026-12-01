@@ -8,8 +8,8 @@
 /// level of a line of HiGHS's log; and the bounds of a member of an infeasible subsystem and how far HiGHS proved it.
 ///
 /// The file uses `position_table.h` of the backend, `variable_spec.h`, `objective_sense.h`, `basis.h`, `outcome.h`,
-/// `solve_error.h`, `events.h`, `iis.h`, `ids.h`, `positions.h` and `attributes.h` of the library, Abseil's checks,
-/// and HiGHS's `HConst.h`, `HighsIis.h` and `HighsInt.h`. The backend and the model's compiled half use it.
+/// `solve_error.h`, `events.h`, `iis.h`, `typed_index.h`, `positions.h` and `attributes.h` of the library, Abseil's
+/// checks, and HiGHS's `HConst.h`, `HighsIis.h` and `HighsInt.h`. The backend and the model's compiled half use it.
 
 #ifndef HYLIX_BACKEND_CONVERSIONS_H_B3033EBC_9D9C_4624_8AD1_77B8DF3A8603
 #define HYLIX_BACKEND_CONVERSIONS_H_B3033EBC_9D9C_4624_8AD1_77B8DF3A8603

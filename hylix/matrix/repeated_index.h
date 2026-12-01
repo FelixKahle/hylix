@@ -9,8 +9,8 @@
 /// arrays `CompressedMatrix::make` takes from outside, a vector `CompressedMatrix::append` is promised, and the column
 /// a model's `add_variable` is handed. It is written once, here.
 ///
-/// The file uses `ids.h` of the library and Abseil's checks. The compressed matrix and the model's compiled half use
-/// it.
+/// The file uses `typed_index.h` of the library and Abseil's checks. The compressed matrix and the model's compiled
+/// half use it.
 
 #ifndef HYLIX_MATRIX_REPEATED_INDEX_H_7E071E98_5258_4B9A_9432_5273869DA0AC
 #define HYLIX_MATRIX_REPEATED_INDEX_H_7E071E98_5258_4B9A_9432_5273869DA0AC
@@ -33,7 +33,7 @@ namespace hylix
     ///
     /// @tparam I The type of the index.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     struct RepeatedIndex
     {
         /// The index.
@@ -48,7 +48,7 @@ namespace hylix
     ///
     /// @tparam I The type of the index.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     struct IndexPlace
     {
         /// The index.
@@ -67,7 +67,7 @@ namespace hylix
     /// @param scratch What the indices are sorted in; what it held is dropped.
     /// @return The index and its places; absent where every index stands once.
     template<typename Indices, typename I>
-        requires(std::ranges::input_range<const Indices> && Id<I> &&
+        requires(std::ranges::input_range<const Indices> && Index<I> &&
                  std::convertible_to<std::ranges::range_reference_t<const Indices>, I>)
     [[nodiscard]] std::optional<RepeatedIndex<I>> first_repeated_index(const Indices& indices,
                                                                        std::vector<IndexPlace<I>>& scratch)

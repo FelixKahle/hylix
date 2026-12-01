@@ -9,9 +9,9 @@
 /// expression, since it appends them. An expression appended to a `LinExpr` reads it as it stood before the call,
 /// whatever it is: `e += e` doubles `e`, `e += sum(e)` adds `e`'s terms once, and `e = e + x` appends `x` in place.
 ///
-/// The file uses `linear_expression.h`, `nodes.h`, `term.h`, `term_sink.h`, the leaves, `attributes.h`, `ids.h`,
-/// `number.h` and `printing.h` of the library, and Abseil's checks and printing. The operators, `sum`, `dot`, the
-/// constraints and the model use it.
+/// The file uses `linear_expression.h`, `nodes.h`, `term.h`, `term_sink.h`, the leaves, `attributes.h`,
+/// `typed_index.h`, `number.h` and `printing.h` of the library, and Abseil's checks and printing. The operators, `sum`,
+/// `dot`, the constraints and the model use it.
 
 #ifndef HYLIX_EXPRESSION_LIN_EXPR_H_F615C4CF_D087_45AA_8054_B85461D871E8
 #define HYLIX_EXPRESSION_LIN_EXPR_H_F615C4CF_D087_45AA_8054_B85461D871E8

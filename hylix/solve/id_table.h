@@ -11,7 +11,7 @@
 /// ones among them, to save a logarithm on each read; and an element removed before it was taken would then read a
 /// value it never had.
 ///
-/// The file uses `ids.h` of the library and Abseil's checks. `basis.h`, `ranging.h` and `ray.h` use it.
+/// The file uses `typed_index.h` of the library and Abseil's checks. `basis.h`, `ranging.h` and `ray.h` use it.
 
 #ifndef HYLIX_SOLVE_ID_TABLE_H_CB89CBB1_7EF5_4A77_A9E8_DE2F753DE056
 #define HYLIX_SOLVE_ID_TABLE_H_CB89CBB1_7EF5_4A77_A9E8_DE2F753DE056
@@ -37,7 +37,7 @@ namespace hylix
     /// @tparam V The type of the values.
     /// @invariant It holds as many values as ids, and its ids increase.
     template<typename I, typename V>
-        requires(Id<I> && std::copyable<V>)
+        requires(Index<I> && std::copyable<V>)
     class IdTable
     {
     public:

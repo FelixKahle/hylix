@@ -8,7 +8,8 @@
 /// An expression of the library appends itself to a sink, term by term and then its constant: an owning `LinExpr`
 /// keeps what it receives, an evaluation adds up the values. A sink takes two calls and nothing else.
 ///
-/// The file uses `ids.h` of the library. The concept `LinearExpression` and every expression's `append_to` use it.
+/// The file uses `typed_index.h` of the library. The concept `LinearExpression` and every expression's `append_to` use
+/// it.
 
 #ifndef HYLIX_EXPRESSION_TERM_SINK_H_BBF2833B_0563_4A4B_80FC_811504C78BB3
 #define HYLIX_EXPRESSION_TERM_SINK_H_BBF2833B_0563_4A4B_80FC_811504C78BB3

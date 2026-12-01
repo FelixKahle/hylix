@@ -16,9 +16,9 @@
 /// the caller vouches for, checked in a build with assertions. What either proved is not proved again where the
 /// matrix is handed to a model.
 ///
-/// The file uses `entry.h`, `repeated_index.h`, `ids.h`, `number.h`, `printing.h` and `attributes.h` of the library,
-/// `position_iterator.h` of the collections, Abseil's checks, printing and hashing. The model's bulk adds and its
-/// making from arrays use it.
+/// The file uses `entry.h`, `repeated_index.h`, `typed_index.h`, `number.h`, `printing.h` and `attributes.h` of the
+/// library, `position_iterator.h` of the collections, Abseil's checks, printing and hashing. The model's bulk adds and
+/// its making from arrays use it.
 
 #ifndef HYLIX_MATRIX_COMPRESSED_MATRIX_H_4DF1324F_1699_413C_BF23_DD0A1A41F868
 #define HYLIX_MATRIX_COMPRESSED_MATRIX_H_4DF1324F_1699_413C_BF23_DD0A1A41F868
@@ -134,7 +134,7 @@ namespace hylix
     /// @invariant It views two arrays it does not own, of one length; they must stay alive and unchanged while it is
     ///     read.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     class CompressedVectorReader
     {
     public:
@@ -179,7 +179,7 @@ namespace hylix
     ///
     /// @tparam I The type of the indices.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     using CompressedVectorIterator = PositionIterator<CompressedVectorReader<I>>;
 
     /// One vector of a compressed matrix: a row over variables, or a column over constraints, as a range of its
@@ -191,7 +191,7 @@ namespace hylix
     /// @invariant It views two arrays it does not own, of one length; they must stay alive and unchanged while it or
     ///     an iterator of it is read: until the matrix it is of is changed or ended.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     class CompressedVector : public std::ranges::view_interface<CompressedVector<I>>
     {
     public:
@@ -277,7 +277,7 @@ namespace hylix
     /// @invariant It views the three arrays of a matrix it does not own, which hold the matrix's invariant; they must
     ///     stay alive and unchanged while it is read.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     class CompressedVectorsReader
     {
     public:
@@ -329,7 +329,7 @@ namespace hylix
     ///
     /// @tparam I The type of the indices.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     using CompressedVectorsIterator = PositionIterator<CompressedVectorsReader<I>>;
 
     /// A matrix the caller owns, in compressed form, that is known to be well formed: the start of each vector, and
@@ -344,7 +344,7 @@ namespace hylix
     ///     no index stands twice; every value is finite and not zero. A matrix of no vectors may hold no start at
     ///     all, which reads as `{0}`.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     class CompressedMatrix
     {
     public:
@@ -1033,7 +1033,7 @@ namespace std::ranges // NOLINT(bugprone-std-namespace-modification)
 {
     /// A compressed vector is a borrowed range: its iterators hold the arrays they read, not the view.
     template<typename I>
-        requires(hylix::Id<I>)
+        requires(hylix::Index<I>)
     inline constexpr bool enable_borrowed_range<hylix::CompressedVector<I>> = true;
 } // namespace std::ranges
 

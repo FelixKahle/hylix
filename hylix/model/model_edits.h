@@ -148,7 +148,7 @@ namespace hylix
     }
 
     template<typename I, typename Elements, typename BoundsRange, typename IdOfElement>
-        requires(Id<I> && std::ranges::input_range<Elements> && std::ranges::input_range<BoundsRange> &&
+        requires(Index<I> && std::ranges::input_range<Elements> && std::ranges::input_range<BoundsRange> &&
                  std::invocable<IdOfElement&, std::ranges::range_reference_t<Elements>>)
     std::vector<BoundsChange<I>> Model::changes_of(Elements& elements, BoundsRange& bounds, IdOfElement id_of_element)
     {

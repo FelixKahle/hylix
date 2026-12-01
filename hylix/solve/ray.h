@@ -11,7 +11,7 @@
 /// nothing of HiGHS's is viewed and nothing ends a ray but its own end. It holds a value for each element live when
 /// it was made, and none for one removed before or added after.
 ///
-/// The file uses `variable.h`, `ids.h`, `attributes.h`, `element_handle.h` and `id_table.h` of the library,
+/// The file uses `variable.h`, `typed_index.h`, `attributes.h`, `element_handle.h` and `id_table.h` of the library,
 /// `handle.h` and `position_iterator.h` of the collections, and Abseil's checks. The model uses it; `hylix.h` names
 /// it.
 

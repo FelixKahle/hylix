@@ -12,8 +12,8 @@
 /// point past that. It is handed a view and never the model.
 ///
 /// The file uses `run_positions.h`, `statistics.h`, `solution.h`, `assignment.h`, `evaluation.h`,
-/// `linear_expression.h`, `variable.h`, `literal.h`, `ids.h` and `attributes.h` of the library, and Abseil's checks and
-/// `AnyInvocable`. The model uses it; `hylix.h` names it.
+/// `linear_expression.h`, `variable.h`, `literal.h`, `typed_index.h` and `attributes.h` of the library, and Abseil's
+/// checks and `AnyInvocable`. The model uses it; `hylix.h` names it.
 
 #ifndef HYLIX_SOLVE_INCUMBENT_H_A2FFE3C5_D57B_4741_B157_14A0DA7ECFA8
 #define HYLIX_SOLVE_INCUMBENT_H_A2FFE3C5_D57B_4741_B157_14A0DA7ECFA8

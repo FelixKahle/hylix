@@ -32,7 +32,7 @@ namespace hylix
         concept Interchangeable = std::convertible_to<A, B> || std::constructible_from<A, B> ||
             requires(const A& first, const B& second) { first == second; };
 
-        static_assert(Id<Row> && Id<Column>);
+        static_assert(Index<Row> && Index<Column>);
         static_assert(!Interchangeable<Row, Column> && !Interchangeable<Column, Row>);
         static_assert(!Interchangeable<Row, ConstraintId> && !Interchangeable<ConstraintId, Row>);
         static_assert(!Interchangeable<Column, VariableId> && !Interchangeable<VariableId, Column>);

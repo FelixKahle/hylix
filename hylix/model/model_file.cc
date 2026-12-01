@@ -356,7 +356,7 @@ namespace hylix
 
         // The refusal of the name `name` of `element` in the file `file` for `fault`.
         template<typename I>
-            requires(Id<I>)
+            requires(Index<I>)
         WriteError name_refusal(const std::string_view name, const I element, const NameFault& fault,
                                 const std::string& file)
         {

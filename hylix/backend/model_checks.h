@@ -11,9 +11,9 @@
 /// Every function here serves a check: it is called inside a `DCHECK`'s condition or message, so a build without
 /// assertions calls none of them. The ones that build text are cold and never inlined.
 ///
-/// The file uses `backend.h` and `position_table.h` of the backend, `row_buffer.h`, `bounds.h`, `number.h`, `ids.h`,
-/// `positions.h`, `repeated_index.h` and `attributes.h` of the library, and Abseil's checks and printing. The model's
-/// compiled files use it.
+/// The file uses `backend.h` and `position_table.h` of the backend, `row_buffer.h`, `bounds.h`, `number.h`,
+/// `typed_index.h`, `positions.h`, `repeated_index.h` and `attributes.h` of the library, and Abseil's checks and
+/// printing. The model's compiled files use it.
 
 #ifndef HYLIX_BACKEND_MODEL_CHECKS_H_947C98C7_3AFC_4930_999F_4D1536622ECB
 #define HYLIX_BACKEND_MODEL_CHECKS_H_947C98C7_3AFC_4930_999F_4D1536622ECB
@@ -92,7 +92,7 @@ namespace hylix
     /// @param ids The ids.
     /// @return The place; absent where every id is live.
     template<typename I, typename P>
-        requires(Id<I> && Id<P>)
+        requires(Index<I> && Index<P>)
     [[nodiscard]] std::optional<std::size_t> first_dead_id(const PositionTable<I, P>& table,
                                                            const std::span<const I> ids)
     {
@@ -109,7 +109,7 @@ namespace hylix
     /// @param ids The ids.
     /// @return The id; absent where none stands twice.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     [[nodiscard]] std::optional<I> first_id_twice(const std::span<const I> ids)
     {
         std::vector<IndexPlace<I>> scratch;

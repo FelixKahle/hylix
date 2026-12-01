@@ -16,10 +16,10 @@
 /// of its key, which this file adds to the free `dot`.
 ///
 /// The file uses `handle.h`, `extents.h`, `key_pattern.h`, `keyed_readers.h`, `held_predicate.h` and
-/// `position_iterator.h` of the collections, `id_block.h`, `ids.h`, `number.h` and `attributes.h` of the foundation,
-/// `weighted_sum.h`, `linear_expression.h` and `variable.h` of the expressions, Abseil's hash table
-/// and hashing, and its checks. `collections.h` names its aliases, and the model's `add_variables`, `add_binaries`
-/// and `add_constraints_by_key` give one.
+/// `position_iterator.h` of the collections, `id_block.h`, `typed_index.h`, `number.h` and `attributes.h` of the
+/// foundation, `weighted_sum.h`, `linear_expression.h` and `variable.h` of the expressions, Abseil's hash table and
+/// hashing, and its checks. `collections.h` names its aliases, and the model's `add_variables`, `add_binaries` and
+/// `add_constraints_by_key` give one.
 
 #ifndef HYLIX_COLLECTION_KEYED_H_24E1EE75_8D56_4725_BCA3_560E0C173106
 #define HYLIX_COLLECTION_KEYED_H_24E1EE75_8D56_4725_BCA3_560E0C173106

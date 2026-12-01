@@ -9,7 +9,8 @@
 /// handle of each element from that element's id when the element is read: a `Variable` or a `BinaryVariable` from
 /// a `VariableId`, a `ConstraintId` from itself. `Handle<H>` states what that asks of `H`.
 ///
-/// The file uses `ids.h` of the library for the concept of an id. `grid.h`, `keyed.h` and every collection use it.
+/// The file uses `typed_index.h` of the library for the concept of an id. `grid.h`, `keyed.h` and every collection use
+/// it.
 
 #ifndef HYLIX_COLLECTION_HANDLE_H_01DAB217_F03D_4295_929A_B5DBAAEC7F70
 #define HYLIX_COLLECTION_HANDLE_H_01DAB217_F03D_4295_929A_B5DBAAEC7F70
@@ -28,7 +29,7 @@ namespace hylix
     /// @param id The id.
     /// @return `id`.
     template<typename I>
-        requires(Id<I>)
+        requires(Index<I>)
     [[nodiscard]] constexpr I id_of(const I id)
     {
         return id;
@@ -40,9 +41,9 @@ namespace hylix
     /// @param handle The handle.
     /// @return `handle.id()`.
     template<typename H>
-        requires(!Id<H> &&
+        requires(!Index<H> &&
                  requires(const H& handle) {
-                     { handle.id() } -> Id;
+                     { handle.id() } -> Index;
                  })
     [[nodiscard]] constexpr std::remove_cvref_t<decltype(std::declval<const H&>().id())> id_of(const H& handle)
     {
@@ -67,7 +68,7 @@ namespace hylix
     /// @tparam H The type of the handle.
     template<typename H>
     concept Handle = std::copyable<H> && requires(const H& handle) {
-        { id_of(handle) } -> Id;
+        { id_of(handle) } -> Index;
     } && std::constructible_from<H, IdOf<H>>;
 } // namespace hylix
 

@@ -10,8 +10,8 @@
 /// is viewed and nothing ends one but its own end. The enums print as their words, and the error as a sentence,
 /// through `AbslStringify`, `std::formatter` and `operator<<`; all hash as their values.
 ///
-/// The file uses `variable.h`, `ids.h`, `printing.h` and `attributes.h` of the library, `handle.h` of the collections,
-/// and Abseil's checks and printing. The model uses it; `hylix.h` names it.
+/// The file uses `variable.h`, `typed_index.h`, `printing.h` and `attributes.h` of the library, `handle.h` of the
+/// collections, and Abseil's checks and printing. The model uses it; `hylix.h` names it.
 
 #ifndef HYLIX_SOLVE_IIS_H_64FF2219_55CF_46D0_B16F_10D8265F9748
 #define HYLIX_SOLVE_IIS_H_64FF2219_55CF_46D0_B16F_10D8265F9748

@@ -450,8 +450,8 @@ comment of its own.
   given once and never reused. Identity and expression are two types: `VariableId` compares, `Variable` builds
   constraints.
 - **What differs by a word is written once.** Two classes that are the same but for a name are one class
-  template and two aliases: the ids are `TypedId<Space>` over a tag per index space, not a class each, and a
-  space is declared in one line by `HYLIX_DEFINE_INDEX_SPACE(Space, Id, word)`, the one macro outside
+  template and two aliases: the ids are `TypedIndex<Space, Integer, Sentinel>` over a tag per index space, not a class each, and a
+  space is declared in one line by `HYLIX_DEFINE_INDEX_SPACE(Space, Index, word, ...)`, the one macro outside
   `attributes.h`. The types stay as distinct as hand-written ones. This is "one fact, one place" for types, and it holds before
   the second copy is written, not after the fourth.
 - **Every setting is typed.** One constant per HiGHS option the library lends, and no function takes an
