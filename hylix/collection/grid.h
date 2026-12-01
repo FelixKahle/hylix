@@ -15,7 +15,7 @@
 /// functions, `sum(flow[arc, kAll, period])` and `dot(cost, flow)`, as every range is.
 ///
 /// The file uses `handle.h`, `extents.h`, `grid_subscript.h` and `position_iterator.h` of the collections,
-/// `id_block.h`, `typed_index.h`, `number.h` and `attributes.h` of the foundation, `variable.h` of the expressions, and
+/// `id_block.h`, `typed_index.h`, `number.h` and `attributes.h` of the base, `variable.h` of the expressions, and
 /// Abseil's checks. `collections.h` names its aliases,
 /// and the model's `add_variables`, `add_binaries` and `add_constraints` give one.
 
@@ -35,15 +35,15 @@
 #include "absl/log/check.h"
 #include "absl/strings/str_cat.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/id_block.h"
+#include "hylix/base/number.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/grid_subscript.h"
 #include "hylix/collection/handle.h"
 #include "hylix/collection/position_iterator.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

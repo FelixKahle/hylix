@@ -24,9 +24,9 @@
 
 #include "absl/strings/str_cat.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/printing.h"
 #include "hylix/constraint/bounds.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/printing.h"
 
 namespace hylix
 {

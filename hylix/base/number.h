@@ -12,8 +12,8 @@
 ///
 /// The file uses nothing of the library. Every header that takes a number of a model uses it.
 
-#ifndef HYLIX_FOUNDATION_NUMBER_H_5D79E127_4B34_492A_8641_113BD87168FF
-#define HYLIX_FOUNDATION_NUMBER_H_5D79E127_4B34_492A_8641_113BD87168FF
+#ifndef HYLIX_BASE_NUMBER_H_5D79E127_4B34_492A_8641_113BD87168FF
+#define HYLIX_BASE_NUMBER_H_5D79E127_4B34_492A_8641_113BD87168FF
 
 #include <concepts>
 #include <limits>
@@ -90,4 +90,4 @@ namespace hylix
     }
 } // namespace hylix
 
-#endif // HYLIX_FOUNDATION_NUMBER_H_5D79E127_4B34_492A_8641_113BD87168FF
+#endif // HYLIX_BASE_NUMBER_H_5D79E127_4B34_492A_8641_113BD87168FF

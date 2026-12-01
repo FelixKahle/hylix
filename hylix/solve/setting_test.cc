@@ -18,7 +18,7 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/solve/flags.h"
 #include "hylix/solve/limit.h"
 #include "hylix/solve/method.h"

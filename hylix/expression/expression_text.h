@@ -28,10 +28,10 @@
 
 #include "absl/strings/str_format.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/printing.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/linear_expression.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/printing.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

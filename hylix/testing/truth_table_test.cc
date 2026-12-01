@@ -11,10 +11,10 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/evaluation.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/truth_table.h"
 
 namespace hylix::testing

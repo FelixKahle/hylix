@@ -32,10 +32,10 @@
 
 #include "hylix/backend/backend.h"
 #include "hylix/backend/position_table.h"
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/constraint/bounds.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/positions.h"
 #include "hylix/matrix/repeated_index.h"
 #include "hylix/model/row_buffer.h"

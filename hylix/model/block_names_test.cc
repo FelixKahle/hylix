@@ -15,7 +15,7 @@
 #include "absl/strings/str_format.h"
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/printing.h"
+#include "hylix/base/printing.h"
 #include "hylix/model/block_names.h"
 
 namespace hylix

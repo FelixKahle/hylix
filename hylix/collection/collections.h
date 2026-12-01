@@ -9,7 +9,7 @@
 /// `Grid<BinaryVariable, 2>`, whose elements the logic helpers take, and a `ConstraintArray<2>` a
 /// `Grid<ConstraintId, 2>`, which has no `sum`.
 ///
-/// The file uses `grid.h` and `keyed.h` of the collections, `typed_index.h` of the foundation, and `variable.h` and
+/// The file uses `grid.h` and `keyed.h` of the collections, `typed_index.h` of the base, and `variable.h` and
 /// `literal.h` of the expressions. The model names its collections by it.
 
 #ifndef HYLIX_COLLECTION_COLLECTIONS_H_78C9EFAA_1215_45AD_B78D_A88236D06396
@@ -17,11 +17,11 @@
 
 #include <cstddef>
 
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/grid.h"
 #include "hylix/collection/keyed.h"
 #include "hylix/expression/literal.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

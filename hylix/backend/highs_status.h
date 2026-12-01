@@ -25,7 +25,7 @@
 #include "absl/log/check.h"
 #include "highs/lp_data/HighsStatus.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 
 namespace hylix
 {

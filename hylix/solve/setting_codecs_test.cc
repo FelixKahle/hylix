@@ -7,7 +7,7 @@
 
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/solve/limit.h"
 #include "hylix/solve/on_off_choose.h"
 #include "hylix/solve/setting.h"

@@ -23,9 +23,9 @@
 #include "absl/log/check.h"
 #include "absl/strings/str_format.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/printing.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/printing.h"
 
 namespace hylix::testing
 {

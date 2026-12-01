@@ -8,7 +8,7 @@
 #include "highs/lp_data/HighsIis.h"
 
 #include "hylix/backend/conversions.h"
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/model/objective_sense.h"
 #include "hylix/model/variable_spec.h"
 #include "hylix/solve/basis.h"

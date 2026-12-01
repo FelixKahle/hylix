@@ -31,7 +31,7 @@ The folders are the library's layers, each using only those above it in this tab
 
 | folder | holds |
 |---|---|
-| `hylix/foundation/` | numbers, the ids `VariableId` and `ConstraintId`, a block of ids, printing |
+| `hylix/base/` | numbers, the ids `VariableId` and `ConstraintId`, a block of ids, printing |
 | `hylix/expression/` | `Variable`, `BinaryVariable` and `Literal`, `LinExpr`, the operators, `sum`, `dot`, the value at a point |
 | `hylix/constraint/` | `Bounds`, `LinearConstraint`, the comparisons, `between`, `within`, the logic helpers |
 | `hylix/collection/` | `Extents`, `kAll` and `Slice`, arrays (`Grid`), maps (`Keyed`), `product`, and the aliases `VariableArray` and kin |

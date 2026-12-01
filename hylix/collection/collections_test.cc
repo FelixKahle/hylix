@@ -11,6 +11,8 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/id_block.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/collections.h"
 #include "hylix/collection/extents.h"
 #include "hylix/collection/grid.h"
@@ -22,8 +24,6 @@
 #include "hylix/expression/literal.h"
 #include "hylix/expression/summation.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/terms_of.h"
 
 namespace hylix

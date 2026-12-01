@@ -7,11 +7,11 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/arithmetic.h"
 #include "hylix/expression/term_sink.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/model/row_buffer.h"
 
 namespace hylix

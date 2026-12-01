@@ -96,7 +96,7 @@ the same commit. **Where a page and this file differ, this file holds.**
   sound and under a permissive licence.
 - **Only what both standard libraries have is used.** Apple's libc++ lacks `std::views::enumerate`,
   `cartesian_product`, `chunk` and `stride`; the library writes its own view where it needs one.
-  `hylix/foundation/standard_library_test.cc` uses each piece that is relied on.
+  `hylix/base/standard_library_test.cc` uses each piece that is relied on.
 - **Python tooling** (`tools/`) is declared in `pyproject.toml` and run through uv:
   `uv run python -m tools.…`.
 
@@ -257,7 +257,7 @@ namespace indented) and is not changed without the owner. Format before every co
   #include "gtest/gtest.h"
 
   #include "hylix/constraint/bounds.h"
-  #include "hylix/foundation/number.h"
+  #include "hylix/base/number.h"
   ```
 
 - **A header's guard carries a hash:** `HYLIX_<PATH>_H_<HASH>`, the path in upper case and a UUID drawn once,
@@ -304,7 +304,7 @@ leave it out. A condition stated in a doc and checked nowhere is a defect.
   The comparing forms (`DCHECK_EQ`, `DCHECK_GE`, …) are not written: they expand a compiler extension the
   warnings refuse. Never the `ABSL_`-prefixed forms.
 - **Whether assertions are on is asked through `HYLIX_ASSERTIONS_ON`,** as `#if HYLIX_ASSERTIONS_ON`. Only
-  `hylix/foundation/attributes.h` names `NDEBUG`.
+  `hylix/base/attributes.h` names `NDEBUG`.
 - **HiGHS checks nowhere for NaN,** so "not NaN" is this library's own `@pre` on every number it takes, with
   nothing behind it.
 
@@ -381,7 +381,7 @@ the handle, each with its `@pre` and its `DCHECK`.
 
 ## Attributes and compiler hints
 
-**Every attribute the code uses is a macro of this project, defined in `hylix/foundation/attributes.h` and
+**Every attribute the code uses is a macro of this project, defined in `hylix/base/attributes.h` and
 nowhere else.** The code never spells a compiler extension, and it does not use Abseil's attribute macros.
 
 | macro | means |

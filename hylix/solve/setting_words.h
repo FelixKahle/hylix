@@ -29,8 +29,8 @@
 #include "absl/log/check.h"
 #include "absl/strings/str_cat.h"
 
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/printing.h"
+#include "hylix/base/attributes.h"
+#include "hylix/base/printing.h"
 
 namespace hylix
 {

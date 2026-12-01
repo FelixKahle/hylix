@@ -26,12 +26,12 @@
 
 #include "absl/log/check.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/term_sink.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/walk.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

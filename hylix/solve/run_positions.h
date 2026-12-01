@@ -24,8 +24,8 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/typed_index.h"
+#include "hylix/base/attributes.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/matrix/id_positions.h"
 #include "hylix/matrix/positions.h"
 

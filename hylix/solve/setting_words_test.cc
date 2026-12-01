@@ -10,8 +10,8 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/printing.h"
+#include "hylix/base/attributes.h"
+#include "hylix/base/printing.h"
 #include "hylix/solve/setting_words.h"
 
 namespace hylix

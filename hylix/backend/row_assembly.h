@@ -21,7 +21,7 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/matrix/positions.h"
 
 namespace hylix

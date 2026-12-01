@@ -12,7 +12,7 @@
 /// dimension, an index, `kAll` for every index of the dimension, or `Slice{first, count}` for `count` indices from
 /// `first`.
 ///
-/// The file uses `number.h`, `printing.h` and `attributes.h` of the foundation, `position_iterator.h` of the
+/// The file uses `number.h`, `printing.h` and `attributes.h` of the base, `position_iterator.h` of the
 /// collections for the checks of a jump, and Abseil's checks, printing and hashing. `grid.h` uses it, and the model's
 /// `add_variables`, `add_binaries` and `add_constraints` take an `Extents`.
 
@@ -40,10 +40,10 @@
 #include "absl/strings/str_format.h"
 #include "absl/strings/str_join.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
+#include "hylix/base/printing.h"
 #include "hylix/collection/position_iterator.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/printing.h"
 
 namespace hylix
 {

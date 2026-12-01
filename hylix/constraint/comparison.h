@@ -47,6 +47,8 @@
 
 #include "absl/log/check.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
 #include "hylix/constraint/bounds.h"
 #include "hylix/constraint/linear_constraint.h"
 #include "hylix/constraint/sides.h"
@@ -55,8 +57,6 @@
 #include "hylix/expression/nodes.h"
 #include "hylix/expression/operands.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

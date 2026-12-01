@@ -6,12 +6,12 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/handle.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/literal.h"
 #include "hylix/expression/term.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

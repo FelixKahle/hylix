@@ -10,7 +10,7 @@
 /// `std::optional` and assigns by destroying the one it holds and copying the other in its place; one that can be
 /// assigned it holds as it is, taking no room where it is empty.
 ///
-/// The file uses `attributes.h` of the foundation, and Abseil's checks. `keyed.h` uses it.
+/// The file uses `attributes.h` of the base, and Abseil's checks. `keyed.h` uses it.
 
 #ifndef HYLIX_COLLECTION_HELD_PREDICATE_H_6964A5D0_E966_4B81_826D_0697F912577B
 #define HYLIX_COLLECTION_HELD_PREDICATE_H_6964A5D0_E966_4B81_826D_0697F912577B
@@ -22,7 +22,7 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 
 namespace hylix
 {

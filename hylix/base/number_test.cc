@@ -8,7 +8,7 @@
 
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/number.h"
+#include "hylix/base/number.h"
 
 namespace hylix
 {

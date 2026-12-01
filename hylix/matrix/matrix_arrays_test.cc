@@ -8,7 +8,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/matrix/entry.h"
 #include "hylix/matrix/matrix_arrays.h"
 #include "hylix/matrix/positions.h"

@@ -9,7 +9,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 
 namespace hylix
 {

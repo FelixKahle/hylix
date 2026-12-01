@@ -13,9 +13,9 @@
 /// No header this file reaches includes a header of HiGHS.
 ///
 /// It lends: what a type's printing hook writes into, `StringifySink`, so that a key of the user's own type names the
-/// elements of a map by its `AbslStringify`, and the one way a number prints, `foundation/printing.h`; the number of
-/// the library and the infinite bound, `foundation/number.h`; the ids of variables and constraints,
-/// `foundation/typed_index.h`; a run of consecutive ids, `foundation/id_block.h`; the expressions: what one is,
+/// elements of a map by its `AbslStringify`, and the one way a number prints, `base/printing.h`; the number of
+/// the library and the infinite bound, `base/number.h`; the ids of variables and constraints,
+/// `base/typed_index.h`; a run of consecutive ids, `base/id_block.h`; the expressions: what one is,
 /// `expression/linear_expression.h`, the variable, `expression/variable.h`, binary variables and literals,
 /// `expression/literal.h`, the term, `expression/term.h`, the owning expression, `expression/lin_expr.h`, the
 /// operators, `expression/arithmetic.h`, `sum`, `expression/summation.h`, `dot`, `expression/weighted_sum.h`, and the
@@ -61,6 +61,10 @@
 #ifndef HYLIX_HYLIX_H_53442EB8_19AF_413E_A431_F32C785F228F
 #define HYLIX_HYLIX_H_53442EB8_19AF_413E_A431_F32C785F228F
 
+#include "hylix/base/id_block.h"                  // IWYU pragma: export
+#include "hylix/base/number.h"                    // IWYU pragma: export
+#include "hylix/base/printing.h"                  // IWYU pragma: export
+#include "hylix/base/typed_index.h"               // IWYU pragma: export
 #include "hylix/collection/collections.h"         // IWYU pragma: export
 #include "hylix/collection/extents.h"             // IWYU pragma: export
 #include "hylix/collection/grid.h"                // IWYU pragma: export
@@ -81,10 +85,6 @@
 #include "hylix/expression/term.h"                // IWYU pragma: export
 #include "hylix/expression/variable.h"            // IWYU pragma: export
 #include "hylix/expression/weighted_sum.h"        // IWYU pragma: export
-#include "hylix/foundation/id_block.h"            // IWYU pragma: export
-#include "hylix/foundation/number.h"              // IWYU pragma: export
-#include "hylix/foundation/printing.h"            // IWYU pragma: export
-#include "hylix/foundation/typed_index.h"         // IWYU pragma: export
 #include "hylix/highs_version.h"                  // IWYU pragma: export
 #include "hylix/matrix/columnwise_matrix.h"       // IWYU pragma: export
 #include "hylix/matrix/compressed_matrix.h"       // IWYU pragma: export

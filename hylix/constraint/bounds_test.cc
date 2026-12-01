@@ -18,9 +18,9 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
 #include "hylix/constraint/bounds.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
 
 namespace hylix
 {

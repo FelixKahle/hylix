@@ -7,6 +7,7 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/arithmetic.h"
 #include "hylix/expression/evaluation.h"
 #include "hylix/expression/lin_expr.h"
@@ -15,7 +16,6 @@
 #include "hylix/expression/term.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/weighted_sum.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/test_point.h"
 

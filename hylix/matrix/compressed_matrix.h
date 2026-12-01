@@ -45,11 +45,11 @@
 #include "absl/log/check.h"
 #include "absl/strings/str_cat.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
+#include "hylix/base/printing.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/collection/position_iterator.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/printing.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/matrix/entry.h"
 #include "hylix/matrix/repeated_index.h"
 

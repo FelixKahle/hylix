@@ -25,7 +25,7 @@
 
 #include "absl/log/check.h"
 
-#include "hylix/foundation/typed_index.h"
+#include "hylix/base/typed_index.h"
 
 namespace hylix
 {

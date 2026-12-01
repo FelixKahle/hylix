@@ -18,8 +18,8 @@
 ///
 /// The file uses nothing of the library, and every other file may use it.
 
-#ifndef HYLIX_FOUNDATION_ATTRIBUTES_H_941DF033_FA10_447F_BAF8_2D18E3B4C1CE
-#define HYLIX_FOUNDATION_ATTRIBUTES_H_941DF033_FA10_447F_BAF8_2D18E3B4C1CE
+#ifndef HYLIX_BASE_ATTRIBUTES_H_941DF033_FA10_447F_BAF8_2D18E3B4C1CE
+#define HYLIX_BASE_ATTRIBUTES_H_941DF033_FA10_447F_BAF8_2D18E3B4C1CE
 
 #include <utility>
 
@@ -165,4 +165,4 @@
     }                                                                                                                  \
     while (false)
 
-#endif // HYLIX_FOUNDATION_ATTRIBUTES_H_941DF033_FA10_447F_BAF8_2D18E3B4C1CE
+#endif // HYLIX_BASE_ATTRIBUTES_H_941DF033_FA10_447F_BAF8_2D18E3B4C1CE

@@ -12,7 +12,7 @@
 /// the library's own view: one standard library the presets build with has no `std::views::cartesian_product`.
 ///
 /// The file uses `product_parts.h` and `position_iterator.h` of the collections, `walk.h` of the expressions for
-/// what borrows, `attributes.h` of the foundation, and Abseil's checks.
+/// what borrows, `attributes.h` of the base, and Abseil's checks.
 /// Every caller who makes the keys of a map from several ranges uses it.
 
 #ifndef HYLIX_COLLECTION_PRODUCT_H_16E7C77D_46E1_4160_8274_A26155E17AE8
@@ -33,10 +33,10 @@
 
 #include "absl/log/check.h"
 
+#include "hylix/base/attributes.h"
 #include "hylix/collection/position_iterator.h"
 #include "hylix/collection/product_parts.h"
 #include "hylix/expression/walk.h"
-#include "hylix/foundation/attributes.h"
 
 namespace hylix
 {

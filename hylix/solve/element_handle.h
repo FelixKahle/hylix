@@ -12,8 +12,8 @@
 
 #include <concepts>
 
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

@@ -29,14 +29,14 @@
 #include "absl/strings/str_cat.h"
 #include "absl/strings/str_format.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
+#include "hylix/base/printing.h"
 #include "hylix/constraint/bounds.h"
 #include "hylix/expression/expression_text.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/linear_expression.h"
 #include "hylix/expression/variable.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/printing.h"
 
 namespace hylix
 {

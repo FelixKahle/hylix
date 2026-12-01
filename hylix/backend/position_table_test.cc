@@ -10,9 +10,9 @@
 #include "gtest/gtest.h"
 
 #include "hylix/backend/position_table.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/id_block.h"
-#include "hylix/foundation/typed_index.h"
+#include "hylix/base/attributes.h"
+#include "hylix/base/id_block.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/matrix/positions.h"
 
 namespace hylix

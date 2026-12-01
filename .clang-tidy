@@ -31,7 +31,7 @@ Checks: >
   -google-readability-braces-around-statements,
   -performance-enum-size
 WarningsAsErrors: '*'
-HeaderFilterRegex: '.*/hylix/[^/]+\.h$|.*/hylix/(foundation|expression|constraint|collection|matrix|solve|model|backend|testing)/.*\.h$'
+HeaderFilterRegex: '.*/hylix/[^/]+\.h$|.*/hylix/(base|expression|constraint|collection|matrix|solve|model|backend|testing)/.*\.h$'
 CheckOptions:
   readability-identifier-naming.NamespaceCase: lower_case
   readability-identifier-naming.ClassCase: CamelCase

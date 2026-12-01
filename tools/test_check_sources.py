@@ -44,7 +44,7 @@ def test_a_file_without_the_licence_lines_is_a_breach_at_its_first_line():
 
 
 def test_a_guard_carries_the_path_of_its_header():
-    assert guard_name("hylix/foundation/attributes.h") == "HYLIX_FOUNDATION_ATTRIBUTES_H_"
+    assert guard_name("hylix/base/attributes.h") == "HYLIX_BASE_ATTRIBUTES_H_"
     assert guard_name("hylix/simplex/basis/tree_arc.h") == "HYLIX_SIMPLEX_BASIS_TREE_ARC_H_"
 
 
@@ -133,7 +133,7 @@ def test_a_compiler_extension_is_a_breach_outside_the_attributes_header():
     text = header("void Add(int* __restrict sums);\n[[clang::lifetimebound]] int* Lend();\nABSL_ATTRIBUTE_NOINLINE\n")
 
     assert rules("hylix/work.h", text) == ["extension", "extension", "extension"]
-    assert rules("hylix/foundation/attributes.h", text.replace("WORK", "FOUNDATION_ATTRIBUTES")) == []
+    assert rules("hylix/base/attributes.h", text.replace("WORK", "BASE_ATTRIBUTES")) == []
 
 
 def test_what_is_banned_is_a_breach_wherever_it_is_written():
@@ -236,7 +236,7 @@ def test_whether_assertions_are_on_is_asked_in_the_attributes_header_alone():
     text = header("#ifndef NDEBUG\nvoid Check();\n#endif\n")
 
     assert rules("hylix/work.h", text) == ["extension"]
-    assert rules("hylix/foundation/attributes.h", text.replace("WORK", "FOUNDATION_ATTRIBUTES")) == []
+    assert rules("hylix/base/attributes.h", text.replace("WORK", "BASE_ATTRIBUTES")) == []
 
 
 def test_a_header_of_highs_is_included_by_a_compiled_file_or_the_backend_alone():
@@ -341,4 +341,4 @@ def test_no_unique_address_is_written_through_its_macro():
 
     assert rules("hylix/work.h", bare) == ["extension"]
     assert check_file("hylix/work.h", through_the_macro) == []
-    assert rules("hylix/foundation/attributes.h", bare.replace("WORK", "FOUNDATION_ATTRIBUTES")) == []
+    assert rules("hylix/base/attributes.h", bare.replace("WORK", "BASE_ATTRIBUTES")) == []

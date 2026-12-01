@@ -6,8 +6,8 @@
 
 #include "gtest/gtest.h"
 
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/term_sink.h"
-#include "hylix/foundation/typed_index.h"
 
 namespace hylix
 {

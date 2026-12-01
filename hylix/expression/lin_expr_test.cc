@@ -17,6 +17,9 @@
 #include "absl/strings/str_cat.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
+#include "hylix/base/number.h"
+#include "hylix/base/typed_index.h"
 #include "hylix/expression/arithmetic.h"
 #include "hylix/expression/lin_expr.h"
 #include "hylix/expression/linear_expression.h"
@@ -27,9 +30,6 @@
 #include "hylix/expression/term_sink.h"
 #include "hylix/expression/variable.h"
 #include "hylix/expression/weighted_sum.h"
-#include "hylix/foundation/attributes.h"
-#include "hylix/foundation/number.h"
-#include "hylix/foundation/typed_index.h"
 #include "hylix/testing/counting_new.h"
 #include "hylix/testing/terms_of.h"
 

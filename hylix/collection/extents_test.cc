@@ -21,8 +21,8 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
+#include "hylix/base/attributes.h"
 #include "hylix/collection/extents.h"
-#include "hylix/foundation/attributes.h"
 
 namespace hylix
 {

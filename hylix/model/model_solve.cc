@@ -29,7 +29,7 @@
 #include "hylix/backend/backend.h"
 #include "hylix/backend/conversions.h"
 #include "hylix/backend/thread_stage.h"
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/model/model.h"
 #include "hylix/solve/events.h"
 #include "hylix/solve/incumbent.h"

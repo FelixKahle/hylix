@@ -30,8 +30,8 @@
 #include "absl/strings/has_absl_stringify.h"
 #include "absl/strings/str_cat.h"
 
+#include "hylix/base/attributes.h"
 #include "hylix/collection/key_pattern.h"
-#include "hylix/foundation/attributes.h"
 
 namespace hylix
 {

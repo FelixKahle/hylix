@@ -14,7 +14,7 @@
 #include <expected>
 #include <optional>
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 #include "hylix/model/model.h"
 #include "hylix/solve/assignment.h"
 #include "hylix/solve/basis.h"

@@ -15,7 +15,7 @@
 #include <compare>
 #include <cstddef>
 
-#include "hylix/foundation/attributes.h"
+#include "hylix/base/attributes.h"
 
 namespace hylix
 {
